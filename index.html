@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titan of Poker — Rise to Supremacy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#07080d; --surface:#0d1018; --surface2:#131720; --border:#1e2535;
+  --gold:#c9a84c; --gold2:#e8c97a; --glow:0 0 24px rgba(201,168,76,0.4);
+  --teal:#00b894; --teal-glow:0 0 18px rgba(0,184,148,0.35);
+  --crimson:#c0392b; --crimson2:#e74c3c;
+  --text:#e8e0d0; --muted:#5a6070; --marble:#c8bfa8;
+}
+*{margin:0;padding:0;box-sizing:border-box} html{scroll-behavior:smooth}
+body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(105deg,transparent,transparent 120px,rgba(201,168,76,0.012) 121px),repeating-linear-gradient(15deg,transparent,transparent 80px,rgba(255,255,255,0.007) 81px);pointer-events:none;z-index:9998}
+.col-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.col-bg::before,.col-bg::after{content:'';position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,rgba(201,168,76,0.07) 30%,rgba(201,168,76,0.07) 70%,transparent)}
+.col-bg::before{left:50px} .col-bg::after{right:50px}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:66px;background:rgba(7,8,13,0.93);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,0.18)}
+nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.35),transparent)}
+.nav-logo{font-family:'Cinzel',serif;font-weight:900;font-size:16px;letter-spacing:3px;color:var(--gold);text-shadow:var(--glow);display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+.nav-logo span{color:var(--gold2)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.btn{padding:8px 20px;border-radius:3px;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;border:none}
+.btn-ghost{background:transparent;border:1px solid rgba(201,168,76,0.25);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-arena{background:linear-gradient(135deg,#7a1515,#c0392b);color:#f5e6c8;border:1px solid rgba(201,168,76,0.35);box-shadow:0 0 18px rgba(192,57,43,0.35)}
+.btn-arena:hover{background:linear-gradient(135deg,#a52020,#e74c3c);transform:translateY(-1px);box-shadow:0 0 28px rgba(231,76,60,0.45)}
+.btn-gold{background:linear-gradient(135deg,#a07830,var(--gold));color:#07080d;border:1px solid var(--gold2);box-shadow:var(--glow)}
+.btn-gold:hover{background:linear-gradient(135deg,var(--gold),var(--gold2));transform:translateY(-1px)}
+/* PAGES */
+.page{display:none;position:relative;z-index:1} .page.active{display:block}
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 40px 60px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,0.07) 0%,transparent 55%),radial-gradient(ellipse at 20% 80%,rgba(192,57,43,0.06) 0%,transparent 50%)}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:6px 20px;border:1px solid rgba(201,168,76,0.3);border-radius:2px;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:32px;background:rgba(201,168,76,0.05);animation:fiu 0.6s ease both}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+@keyframes fiu{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fid{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(50px,9vw,115px);line-height:0.9;letter-spacing:3px;animation:fid 0.7s 0.1s ease both}
+.hero h1 .l1{color:var(--text);display:block}
+.hero h1 .l2{display:block;color:var(--gold);text-shadow:0 0 40px rgba(201,168,76,0.55),0 4px 0 rgba(90,60,5,0.8)}
+.hero h1 .l3{display:block;color:var(--marble);font-size:0.38em;letter-spacing:8px;margin-top:10px;opacity:0.6}
+.hero-div{display:flex;align-items:center;gap:14px;margin:26px 0;animation:fid 0.7s 0.2s ease both}
+.hero-div::before,.hero-div::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.35))}
+.hero-div::after{transform:scaleX(-1)}
+.hero-sub{font-size:17px;color:var(--muted);max-width:500px;line-height:1.7;animation:fid 0.7s 0.25s ease both}
+.hero-sub strong{color:var(--gold2)}
+.hero-actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:fid 0.7s 0.3s ease both}
+.btn-hero{padding:13px 32px;font-size:13px}
+/* Fighter cards */
+.fighter-cards{margin-top:56px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;animation:fid 0.8s 0.4s ease both}
+.fc{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid rgba(201,168,76,0.18);border-radius:4px;padding:14px 18px;min-width:200px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all 0.3s}
+.fc:hover{transform:translateY(-4px);border-color:rgba(201,168,76,0.45);box-shadow:var(--glow)}
+.fc-name{font-size:13px;font-weight:700;color:var(--text);font-family:'Cinzel',serif;letter-spacing:1px}
+.fc-tag{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--gold);margin-top:2px}
+.fc-rank{margin-left:auto;padding:3px 8px;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:1px;background:rgba(201,168,76,0.1);color:var(--gold);border:1px solid rgba(201,168,76,0.2);white-space:nowrap}
+.mini-bar{height:3px;background:var(--border);border-radius:2px;margin-top:5px;overflow:hidden}
+.mini-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:2px}
+/* STATS */
+.stats-bar{background:var(--surface);border-top:1px solid rgba(201,168,76,0.12);border-bottom:1px solid rgba(201,168,76,0.12);padding:30px 40px;display:flex;justify-content:center;gap:56px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-family:'Cinzel',serif;font-size:38px;line-height:1;font-weight:700}
+.sn-gold{color:var(--gold);text-shadow:var(--glow)} .sn-crimson{color:var(--crimson2)} .sn-teal{color:var(--teal);text-shadow:var(--teal-glow)}
+.stat-lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:5px}
+/* SECTION HEADER */
+.sec-hdr{text-align:center;padding:72px 40px 44px}
+.sec-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.sec-title{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(32px,5vw,52px);letter-spacing:4px;color:var(--text)}
+.sec-title span{color:var(--gold)}
+.sec-sub{color:var(--muted);font-size:14px;margin-top:10px}
+/* TRIALS */
+.trials{display:flex;gap:0;max-width:920px;margin:0 auto;padding:0 40px 72px;position:relative}
+.trials::before{content:'';position:absolute;top:38px;left:calc(40px + 38px);right:calc(40px + 38px);height:1px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--crimson2));opacity:0.22}
+.trial{flex:1;text-align:center;padding:0 14px}
+.trial-n{width:76px;height:76px;border-radius:50%;border:1px solid rgba(201,168,76,0.3);background:linear-gradient(135deg,var(--surface),var(--surface2));display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 18px;position:relative;z-index:1;transition:all 0.3s;box-shadow:0 0 20px rgba(0,0,0,0.5)}
+.trial:hover .trial-n{border-color:var(--gold);box-shadow:var(--glow);transform:scale(1.1)}
+.trial h3{font-family:'Cinzel',serif;font-size:12px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin-bottom:7px}
+.trial p{font-size:13px;color:var(--muted);line-height:1.6}
+/* CARDS GRID */
+.arena-sec{padding:0 40px 72px;max-width:1100px;margin:0 auto}
+.arena-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.arena-ttl{font-family:'Cinzel',serif;font-size:26px;letter-spacing:3px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fb{padding:5px 12px;border-radius:2px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all 0.2s}
+.fb.active,.fb:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.05)}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.gc{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid rgba(201,168,76,0.14);border-radius:4px;overflow:hidden;cursor:pointer;transition:all 0.3s;position:relative}
+.gc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.3s}
+.gc:hover{transform:translateY(-5px);border-color:rgba(201,168,76,0.38);box-shadow:0 14px 36px rgba(0,0,0,0.5),var(--glow)}
+.gc:hover::before{opacity:1}
+.ct{padding:16px 18px;border-bottom:1px solid rgba(201,168,76,0.08);display:flex;align-items:center;gap:12px}
+.gav{width:44px;height:44px;border-radius:50%;border:2px solid rgba(201,168,76,0.25);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:rgba(201,168,76,0.06)}
+.gn{font-family:'Cinzel',serif;font-size:13px;letter-spacing:1px;color:var(--text)}
+.gl{font-size:11px;color:var(--muted);margin-top:2px}
+.grb{margin-left:auto;padding:3px 9px;border-radius:2px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;flex-shrink:0}
+.r-warrior{background:rgba(0,184,148,0.1);color:var(--teal);border:1px solid rgba(0,184,148,0.25)} .r-mortal{background:rgba(90,96,112,0.12);color:var(--muted);border:1px solid var(--border)}
+.r-titan{background:rgba(201,168,76,0.1);color:var(--gold);border:1px solid rgba(201,168,76,0.25)}
+.r-elder{background:rgba(192,57,43,0.1);color:var(--crimson2);border:1px solid rgba(192,57,43,0.25)}
+.r-mortal{background:rgba(90,96,112,0.12);color:var(--muted);border:1px solid var(--border)}
+.cb{padding:16px 18px}
+.bt{font-family:'Share Tech Mono',monospace;font-size:19px;color:var(--gold2);margin-bottom:3px}
+.bf{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+.prog-lbl{display:flex;justify-content:space-between;margin-bottom:5px}
+.prog-lbl .cur{font-family:'Share Tech Mono',monospace;font-size:16px;color:var(--text)}
+.prog-lbl .tgt{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted)}
+.ptrack{height:6px;background:rgba(30,37,53,0.8);border-radius:3px;overflow:hidden}
+.pfill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold));box-shadow:0 0 7px rgba(201,168,76,0.35)}
+.cmeta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-top:12px}
+.roi{font-family:'Share Tech Mono',monospace;font-size:13px;font-weight:700;color:var(--teal)}
+/* LEVELS */
+.levels-sec{background:var(--surface);border-top:1px solid rgba(201,168,76,0.1);border-bottom:1px solid rgba(201,168,76,0.1);padding:72px 40px}
+.levels-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;max-width:880px;margin:36px auto 0}
+.lvl{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:18px 12px;text-align:center;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}
+.lvl::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.l1::before{background:var(--muted);opacity:0.5} .l2::before{background:var(--teal)} .l3::before{background:var(--gold)} .l4::before{background:var(--crimson2)} .l5::before{background:linear-gradient(90deg,var(--gold),var(--crimson2))} .l6::before{background:linear-gradient(90deg,var(--gold),#fff,var(--gold))}
+.lvl:hover{transform:translateY(-4px);border-color:rgba(201,168,76,0.3);box-shadow:var(--glow)}
+.lvl-icon{font-size:30px;margin-bottom:8px}
+.lvl-name{font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:3px}
+.lvl-req{font-size:11px;color:var(--muted)}
+/* MISSIONS */
+.missions{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;max-width:880px;margin:36px auto 0;padding:0 40px 72px}
+.mc{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:18px;transition:all 0.3s}
+.mc:hover{border-color:rgba(201,168,76,0.3);transform:translateY(-3px)}
+.mc-god{font-size:30px;margin-bottom:8px}
+.mc-title{font-family:'Cinzel',serif;font-size:13px;letter-spacing:1px;color:var(--gold);margin-bottom:5px}
+.mc-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+.mc-rew{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:2px;background:rgba(201,168,76,0.08);color:var(--gold);border:1px solid rgba(201,168,76,0.2)}
+/* HALL OF TITANS */
+.pth-sec{padding:60px 40px;max-width:940px;margin:0 auto}
+.pth-tbl{width:100%;border-collapse:collapse;margin-top:28px}
+.pth-tbl th{text-align:left;padding:11px 14px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid rgba(201,168,76,0.18);font-family:'Cinzel',serif}
+.pth-tbl td{padding:14px;border-bottom:1px solid rgba(30,37,53,0.55);font-size:13px}
+.pth-tbl tr:hover td{background:rgba(201,168,76,0.03);cursor:pointer}
+.p-rank{font-family:'Cinzel',serif;font-size:20px;color:var(--muted);width:44px}
+.gold-r{color:#ffd700;text-shadow:0 0 10px rgba(255,215,0,0.45)} .silver-r{color:#c0c0c0} .bronze-r{color:#cd7f32}
+.p-badge{padding:3px 8px;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:1px;border:1px solid}
+/* CTA */
+.cta{padding:90px 40px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(201,168,76,0.06) 0%,transparent 70%);pointer-events:none}
+.cta h2{font-family:'Cinzel',serif;font-size:clamp(36px,5.5vw,66px);letter-spacing:4px;margin-bottom:14px}
+.cta h2 span{color:var(--gold);text-shadow:var(--glow)}
+.cta p{color:var(--muted);font-size:16px;margin-bottom:36px}
+.cta-row{display:flex;gap:12px;max-width:440px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.cta-input{flex:1;min-width:200px;padding:12px 16px;background:var(--surface);border:1px solid rgba(201,168,76,0.2);border-radius:3px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:14px;outline:none}
+.cta-input:focus{border-color:var(--gold)} .cta-input::placeholder{color:var(--muted)}
+/* FOOTER */
+footer{border-top:1px solid rgba(201,168,76,0.12);padding:36px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;position:relative;z-index:1}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.28),transparent)}
+.foot-logo{font-family:'Cinzel',serif;font-size:16px;letter-spacing:3px;color:var(--gold)}
+.foot-links{display:flex;gap:22px;list-style:none}
+.foot-links a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:1px;transition:color 0.2s}
+.foot-links a:hover{color:var(--gold)}
+.foot-copy{font-size:11px;color:var(--muted);letter-spacing:1px}
+/* SANCTUM */
+.sw{max-width:1100px;margin:0 auto;padding:40px}
+.s-hero{background:linear-gradient(135deg,var(--surface),#0d1020);border:1px solid rgba(201,168,76,0.2);border-radius:5px;padding:26px 28px;margin-bottom:24px;position:relative;overflow:hidden}
+.s-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--crimson2),var(--gold),transparent)}
+.s-av{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,rgba(201,168,76,0.3),rgba(201,168,76,0.1));border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:var(--glow)}
+.s-name{font-family:'Cinzel',serif;font-size:24px;letter-spacing:2px}
+.s-rank{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border:1px solid rgba(201,168,76,0.28);border-radius:2px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:rgba(201,168,76,0.07);margin-top:3px}
+/* Battle banner */
+.bb{background:var(--surface);border:1px solid rgba(201,168,76,0.18);border-radius:4px;padding:22px 26px;margin-bottom:22px;position:relative;overflow:hidden}
+.bb::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--crimson2))}
+.bb-name{font-family:'Cinzel',serif;font-weight:700;font-size:26px;color:var(--gold2)}
+.bb-sub{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.bb-pct{font-family:'Cinzel',serif;font-size:38px;color:var(--teal);line-height:1;text-shadow:var(--teal-glow)}
+.bb-track{height:9px;background:var(--surface2);border-radius:5px;overflow:hidden;margin:14px 0 7px}
+.bb-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:5px;box-shadow:0 0 9px rgba(201,168,76,0.3)}
+/* KPIs */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:16px 18px;transition:all 0.2s}
+.kpi:hover{border-color:rgba(201,168,76,0.28);transform:translateY(-2px)}
+.kl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-family:'Cinzel',serif}
+.kv{font-family:'Cinzel',serif;font-size:24px;line-height:1}
+.ks{font-size:11px;color:var(--muted);margin-top:3px}
+/* Two col layout */
+.s-main{display:grid;grid-template-columns:1fr 310px;gap:18px;margin-bottom:22px}
+/* Chart card */
+.chart-card{background:var(--surface);border:1px solid rgba(201,168,76,0.14);border-radius:4px;padding:20px;overflow:hidden}
+.card-ttl{font-family:'Cinzel',serif;font-size:14px;letter-spacing:2px;color:var(--text);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;text-transform:uppercase}
+.ct-badge{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:10px;letter-spacing:1.5px;padding:3px 9px;border-radius:2px;background:rgba(201,168,76,0.08);color:var(--gold);border:1px solid rgba(201,168,76,0.18)}
+/* Log form */
+.side-card{background:var(--surface);border:1px solid rgba(201,168,76,0.14);border-radius:4px;padding:16px}
+.side-ttl{font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;color:var(--gold);margin-bottom:12px;text-transform:uppercase}
+.li,.ls{width:100%;padding:9px 11px;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:13px;outline:none;transition:border-color 0.2s;appearance:none}
+.li:focus,.ls:focus{border-color:var(--gold)} .li::placeholder{color:var(--muted)}
+.ll{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;font-family:'Cinzel',serif}
+.lr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Conquests table */
+.bt-card{background:var(--surface);border:1px solid rgba(201,168,76,0.14);border-radius:4px;overflow:hidden}
+.bt-hdr{padding:16px 20px 13px;border-bottom:1px solid rgba(201,168,76,0.1);display:flex;justify-content:space-between;align-items:center}
+.brow{display:grid;grid-template-columns:95px 75px 1fr 85px 85px 80px;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(30,37,53,0.4);font-size:12px;transition:background 0.15s}
+.brow:hover{background:rgba(201,168,76,0.02)}
+.brow.hdr{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid rgba(201,168,76,0.1);padding:9px 20px;font-family:'Cinzel',serif}
+.bnote{padding:6px 20px 11px;font-size:12px;color:var(--muted);font-style:italic;border-bottom:1px solid rgba(30,37,53,0.4)}
+/* Journal */
+.j-entry{border-bottom:1px solid rgba(30,37,53,0.4);padding:14px 20px}
+.j-entry:last-child{border-bottom:none}
+/* Share bar */
+.share-bar{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid rgba(201,168,76,0.14);border-radius:4px;padding:13px 17px}
+.share-url{flex:1;padding:7px 11px;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--muted);font-family:'Share Tech Mono',monospace;font-size:12px}
+/* Milestones */
+.ms{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:3px;border:1px solid var(--border);transition:all 0.2s;margin-bottom:7px}
+.ms.done{border-color:rgba(0,184,148,0.28);background:rgba(0,184,148,0.05)}
+.ms.next{border-color:rgba(201,168,76,0.28);background:rgba(201,168,76,0.05)}
+/* PUBLIC PROFILE */
+.pw{max-width:980px;margin:0 auto;padding:40px}
+.back-btn{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-bottom:26px;background:none;border:none;transition:color 0.2s}
+.back-btn:hover{color:var(--gold)}
+.pub-hero{background:linear-gradient(135deg,var(--surface),#0d1020);border:1px solid rgba(201,168,76,0.18);border-radius:5px;overflow:hidden;margin-bottom:18px}
+.pub-banner{height:110px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0a0d1a,#12091a,#0a1210)}
+.pub-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(201,168,76,0.12) 0%,transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(192,57,43,0.08) 0%,transparent 55%)}
+.pub-deco{position:absolute;right:36px;top:50%;transform:translateY(-50%);font-family:'Cinzel',serif;font-size:58px;opacity:0.05;color:var(--gold);letter-spacing:6px}
+.pub-body{padding:0 26px 22px}
+.pub-av-row{margin-top:-33px;margin-bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.pub-av{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,rgba(201,168,76,0.28),rgba(201,168,76,0.08));border:3px solid var(--surface);box-shadow:var(--glow);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.pub-name{font-family:'Cinzel',serif;font-size:26px;letter-spacing:2px}
+.pub-rank{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border:1px solid rgba(201,168,76,0.28);border-radius:2px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:rgba(201,168,76,0.07);margin-top:3px}
+.bio{background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.12);border-radius:3px;padding:14px 16px;font-size:14px;line-height:1.7;color:var(--marble)}
+.bio strong{color:var(--gold2)}
+.socials{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sl{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:2px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:none;transition:all 0.2s}
+.sl-twitch{background:rgba(145,70,255,0.12);color:#9146ff;border:1px solid rgba(145,70,255,0.25)}
+.sl-youtube{background:rgba(255,0,0,0.1);color:#ff4444;border:1px solid rgba(255,0,0,0.2)}
+.sl-schedule{background:rgba(201,168,76,0.08);color:var(--gold);border:1px solid rgba(201,168,76,0.2)}
+.pub-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.1);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.ps{background:var(--surface);padding:16px 12px;text-align:center}
+.psv{font-family:'Cinzel',serif;font-size:20px;margin-bottom:2px}
+.psl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.pub-2col{display:grid;grid-template-columns:1fr 270px;gap:18px}
+.pub-box{background:var(--surface);border:1px solid rgba(201,168,76,0.14);border-radius:4px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.pub-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.28),transparent)}
+.pub-bttl{font-family:'Cinzel',serif;font-size:14px;letter-spacing:2px;color:var(--text);margin-bottom:14px;text-transform:uppercase}
+.pub-sidebar{display:flex;flex-direction:column;gap:14px}
+.pw-widget{background:var(--surface);border:1px solid rgba(201,168,76,0.14);border-radius:4px;padding:16px}
+.pw-ttl{font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;color:var(--gold);margin-bottom:12px;text-transform:uppercase}
+.fol-btn{width:100%;padding:9px;border-radius:3px;background:rgba(201,168,76,0.08);color:var(--gold);border:1px solid rgba(201,168,76,0.22);font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.2s}
+.fol-btn:hover{background:rgba(201,168,76,0.15)} .fol-btn.on{background:var(--gold);color:var(--bg)}
+.pub-srow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(30,37,53,0.45);font-size:13px}
+.pub-srow:last-child{border-bottom:none}
+.pos{font-family:'Share Tech Mono',monospace;font-weight:700;color:var(--teal)}
+.neg{font-family:'Share Tech Mono',monospace;font-weight:700;color:var(--crimson2)}
+.sched-item{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid rgba(30,37,53,0.5)}
+.sched-item:last-child{border-bottom:none}
+.sday{width:36px;height:36px;border-radius:3px;background:rgba(145,70,255,0.12);border:1px solid rgba(145,70,255,0.25);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#9146ff;flex-shrink:0}
+.cmt{padding:11px 0;border-bottom:1px solid rgba(30,37,53,0.45)}
+.cmt:last-child{border-bottom:none}
+.ca{font-size:12px;font-weight:700;color:var(--gold);font-family:'Cinzel',serif}
+.cd{font-size:11px;color:var(--muted)}
+.ct2{font-size:13px;color:var(--text);line-height:1.5;margin-top:3px}
+.cmti{flex:1;padding:8px 11px;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:13px;outline:none}
+.cmti:focus{border-color:var(--gold)}
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,0.86);backdrop-filter:blur(8px);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.mo.open{opacity:1;pointer-events:all}
+.md{background:var(--surface);border:1px solid rgba(201,168,76,0.22);border-radius:5px;padding:32px;width:490px;max-width:93vw;max-height:88vh;overflow-y:auto;transform:translateY(18px);transition:transform 0.3s;position:relative}
+.md::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.mo.open .md{transform:translateY(0)}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.mt{font-family:'Cinzel',serif;font-size:20px;letter-spacing:2px;color:var(--gold)}
+.mc2{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.mc2:hover{border-color:var(--crimson2);color:var(--crimson2)}
+.fg{margin-bottom:16px}
+.fl{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-family:'Cinzel',serif}
+.fi,.fs{width:100%;padding:10px 13px;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:14px;outline:none;transition:border-color 0.2s;appearance:none}
+.fi:focus,.fs:focus{border-color:var(--gold)} .fi::placeholder{color:var(--muted)}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tpl-card{border:1px solid var(--border);border-radius:3px;padding:12px;cursor:pointer;transition:all 0.2s}
+.tpl-card:hover{border-color:rgba(201,168,76,0.38);background:rgba(201,168,76,0.04)}
+.tpl-card.sel{border-color:var(--gold);background:rgba(201,168,76,0.07)}
+@media(max-width:760px){.pub-2col,.s-main{grid-template-columns:1fr!important} .brow{grid-template-columns:80px 65px 1fr 70px}}
+</style>
+</head>
+<body>
+<div class="col-bg"></div>
+<!-- ══ LOCAL FILE WARNING ══ -->
+<div id="localWarning" style="display:none;position:fixed;top:66px;left:0;right:0;z-index:500;background:rgba(192,57,43,0.95);color:#fff;padding:12px 24px;text-align:center;font-size:13px;font-weight:700;letter-spacing:1px;border-bottom:1px solid rgba(255,100,80,0.5)">
+  ⚠ Pour tester l'inscription, ouvre ce fichier via un serveur local — 
+  <span style="color:#ffd700">npx serve .</span> dans ton terminal, 
+  ou déploie sur <span style="color:#ffd700">Vercel</span>.
+  L'authentification Supabase ne fonctionne pas en file://
+  <button onclick="document.getElementById('localWarning').style.display='none'" style="margin-left:16px;background:transparent;border:1px solid rgba(255,255,255,0.4);color:#fff;padding:3px 10px;border-radius:3px;cursor:pointer;font-size:11px">✕</button>
+</div>
+<script>
+if (window.location.protocol === 'file:') {
+  document.getElementById('localWarning').style.display = 'block';
+}
+</script>
+
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">⚡ TITAN <span>OF POKER</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Rise as a Titan</a></li>
+    <li><a href="#" onclick="showPage('conquests')">Conquests</a></li>
+    <li><a href="#" onclick="showPage('hall')">Hall of Titans</a></li>
+    <li><a href="#" onclick="showPage('forge')">The Forge</a></li>
+  </ul>
+  <div id="navCta" style="display:flex;gap:10px;align-items:center">
+    <button class="btn btn-ghost" onclick="openModal('login')">Enter</button>
+    <button class="btn btn-arena" onclick="openModal('signup')">⚔ Rise as a Titan</button>
+  </div>
+</nav>
+
+<!-- ════ HOME ════ -->
+<div id="page-home" class="page active">
+<section class="hero">
+  <div class="hero-badge"><span class="dot"></span> 1,247 Titans Rising</div>
+  <h1>
+    <span class="l1">TITAN</span>
+    <span class="l2">OF POKER</span>
+    <span class="l3">⚔ &nbsp; Enter · Battle · Rise to Olympus &nbsp; ⚔</span>
+  </h1>
+  <div class="hero-div"><span>🏛️</span></div>
+  <p class="hero-sub">Turn <strong>€10 into €10,000</strong>. Log every battle, climb from <strong>Gladiator to Supreme Titan</strong>. Your legend starts here.</p>
+  <div class="hero-actions">
+    <button class="btn btn-arena btn-hero" onclick="openModal('signup')">⚔ Rise as a Titan</button>
+    <button class="btn btn-ghost btn-hero" onclick="showPage('conquests')">🏛 Watch the Conquests</button>
+  </div>
+  <div class="fighter-cards">
+    <div class="fc" onclick="showProfile('THRINAKIE')"><span style="font-size:20px">🇫🇷</span><div><div class="fc-name">THRINAKIE</div><div class="fc-tag">€10→€10K · PLO2</div><div class="mini-bar"><div class="mini-fill" style="width:18%"></div></div></div><div class="fc-rank">🔥 Titan</div></div>
+    <div class="fc" onclick="showProfile('CARLOSVP')"><span style="font-size:20px">🇧🇷</span><div><div class="fc-name">CARLOSVP</div><div class="fc-tag">$50→$5K · NL10</div><div class="mini-bar"><div class="mini-fill" style="width:63%"></div></div></div><div class="fc-rank">⚡ Elder Titan</div></div>
+    <div class="fc" onclick="showProfile('BERLINER_K')"><span style="font-size:20px">🇩🇪</span><div><div class="fc-name">BERLINER_K</div><div class="fc-tag">€100→€10K · NL25</div><div class="mini-bar"><div class="mini-fill" style="width:41%"></div></div></div><div class="fc-rank">🛡 Warrior</div></div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num sn-gold">1,247</div><div class="stat-lbl">⚔ Rising Titans</div></div>
+  <div class="stat-item"><div class="stat-num sn-crimson">83</div><div class="stat-lbl">👑 Supreme Titans</div></div>
+  <div class="stat-item"><div class="stat-num sn-teal">48,930</div><div class="stat-lbl">🗡 Conquests Fought</div></div>
+  <div class="stat-item"><div class="stat-num sn-gold">67</div><div class="stat-lbl">🌍 Nations</div></div>
+</div>
+
+<div class="sec-hdr"><div class="sec-tag">⚔ ⚡ The Path to Supremacy</div><div class="sec-title">YOUR <span>FOUR TRIALS</span></div><div class="sec-sub">The road from Gladiator to Supreme Titan</div></div>
+<div class="trials">
+  <div class="trial"><div class="trial-n">🏛️</div><h3>I — Choose your Conquest</h3><p>Select a challenge template. Classic 10K, MTT, Heads Up, Trident... or forge your own path.</p></div>
+  <div class="trial"><div class="trial-n">⚔️</div><h3>II — Conquer</h3><p>Log every session as a conquest. Each victory grows your bankroll. Each defeat teaches a lesson.</p></div>
+  <div class="trial"><div class="trial-n">📜</div><h3>III — Chronicle</h3><p>Write your Titan Codex. Build a public legend. Followers follow your every move.</p></div>
+  <div class="trial"><div class="trial-n">👑</div><h3>IV — Ascend</h3><p>Complete your challenge. Be enshrined in the Hall of Titans. Become a Supreme Titan.</p></div>
+</div>
+
+<div class="arena-sec">
+  <div class="arena-hdr">
+    <div class="arena-ttl">⚔ Live Conquests</div>
+    <div class="filters">
+      <button class="fb active">All</button><button class="fb">PLO</button><button class="fb">NLH</button><button class="fb">MTT</button><button class="fb">👑 Gods</button>
+    </div>
+  </div>
+  <div class="g-grid" id="liveBattlesGrid">
+    <div class="gc" onclick="showProfile('THRINAKIE')">
+      <div class="ct"><div class="gav">🇫🇷</div><div><div class="gn">THRINAKIE</div><div class="gl">France · Winamax</div></div><div class="grb r-titan">🔥 Titan</div></div>
+      <div class="cb"><div class="bt">€10 → €10,000</div><div class="bf">PLO Cash · Pot Limit Omaha</div><div><div class="prog-lbl"><span class="cur">€182</span><span class="tgt">/ €10,000</span></div><div class="ptrack"><div class="pfill" style="width:1.82%"></div></div></div><div class="cmeta"><span>⚔ 23 conquests</span><span class="roi">+1,720%</span></div></div>
+    </div>
+    <div class="gc" onclick="showProfile('CARLOSVP')">
+      <div class="ct"><div class="gav">🇧🇷</div><div><div class="gn">CARLOSVP</div><div class="gl">Brazil · PokerStars</div></div><div class="grb r-elder">⚡ Elder Titan</div></div>
+      <div class="cb"><div class="bt">$50 → $5,000</div><div class="bf">NL10 · No Limit Hold'em</div><div><div class="prog-lbl"><span class="cur">$3,147</span><span class="tgt">/ $5,000</span></div><div class="ptrack"><div class="pfill" style="width:62.9%"></div></div></div><div class="cmeta"><span>⚔ 187 conquests</span><span class="roi">+6,194%</span></div></div>
+    </div>
+    <div class="gc" onclick="showProfile('BERLINER_K')">
+      <div class="ct"><div class="gav">🇩🇪</div><div><div class="gn">BERLINER_K</div><div class="gl">Germany · PartyPoker</div></div><div class="grb r-warrior">🛡 Warrior</div></div>
+      <div class="cb"><div class="bt">€100 → €10,000</div><div class="bf">NL25 · No Limit Hold'em</div><div><div class="prog-lbl"><span class="cur">€4,120</span><span class="tgt">/ €10,000</span></div><div class="ptrack"><div class="pfill" style="width:41.2%"></div></div></div><div class="cmeta"><span>⚔ 94 conquests</span><span class="roi">+4,020%</span></div></div>
+    </div>
+    <div class="gc" onclick="showProfile('ACE_GRINDER')">
+      <div class="ct"><div class="gav">🇺🇸</div><div><div class="gn">ACE_GRINDER</div><div class="gl">USA · GGPoker</div></div><div class="grb r-mortal">⚔ Mortal</div></div>
+      <div class="cb"><div class="bt">$25 → $10,000</div><div class="bf">NL5→NL50 · No Limit</div><div><div class="prog-lbl"><span class="cur">$890</span><span class="tgt">/ $10,000</span></div><div class="ptrack"><div class="pfill" style="width:8.9%"></div></div></div><div class="cmeta"><span>⚔ 51 conquests</span><span class="roi">+3,460%</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="levels-sec">
+  <div class="sec-hdr" style="padding:0 40px 0"><div class="sec-tag">⚡ The Path of Ascension</div><div class="sec-title">RANKS OF <span>OLYMPUS</span></div><div class="sec-sub">Every gladiator begins at the bottom. Only the worthy reach the top.</div></div>
+  <div class="levels-grid">
+    <div class="lvl l1"><div class="lvl-icon">⚔️</div><div class="lvl-name">Titan Rank</div><div class="lvl-req">Début du challenge</div></div>
+    <div class="lvl l2"><div class="lvl-icon">🛡️</div><div class="lvl-name">Warrior</div><div class="lvl-req">×2 bankroll</div></div>
+    <div class="lvl l3"><div class="lvl-icon">🔥</div><div class="lvl-name">Titan</div><div class="lvl-req">×10 bankroll</div></div>
+    <div class="lvl l4"><div class="lvl-icon">⚡</div><div class="lvl-name">Elder Titan</div><div class="lvl-req">×50 bankroll</div></div>
+    <div class="lvl l5"><div class="lvl-icon">🔱</div><div class="lvl-name">Titan Lord</div><div class="lvl-req">×100 bankroll</div></div>
+    <div class="lvl l6"><div class="lvl-icon">👑</div><div class="lvl-name">Supreme Titan</div><div class="lvl-req">Challenge complet</div></div>
+  </div>
+</div>
+
+<div class="sec-hdr"><div class="sec-tag">🔱 Earn your place among the Gods</div><div class="sec-title">DIVINE <span>TRIALS</span></div><div class="sec-sub">Complete the trials of the Olympian Gods to unlock titles, badges and glory</div></div>
+<div class="missions">
+  <div class="mc"><div class="mc-god">🏃</div><div class="mc-title">Trial of Hermes</div><div class="mc-desc">Log 10 conquests. The messenger rewards consistency above all.</div><div class="mc-rew">🏅 Badge: Swift Messenger</div></div>
+  <div class="mc"><div class="mc-god">⚔️</div><div class="mc-title">Trial of Ares</div><div class="mc-desc">Win 5 consecutive conquests. The god of war bows only to those who dominate.</div><div class="mc-rew">🔥 Title: War Streak</div></div>
+  <div class="mc"><div class="mc-god">🦉</div><div class="mc-title">Trial of Athena</div><div class="mc-desc">Write 5 journal entries. Wisdom is built through reflection, not just action.</div><div class="mc-rew">📜 Badge: The Chronicler</div></div>
+  <div class="mc"><div class="mc-god">⚡</div><div class="mc-title">Trial of Zeus</div><div class="mc-desc">Reach ×100 your starting bankroll. The father of gods accepts only the elite.</div><div class="mc-rew">👑 Title: Son of Zeus</div></div>
+  <div class="mc"><div class="mc-god">🌊</div><div class="mc-title">Trial of Poseidon</div><div class="mc-desc">Survive a -20% downswing and recover fully. The sea tests those who dare.</div><div class="mc-rew">🔱 Badge: Storm Survivor</div></div>
+  <div class="mc"><div class="mc-god">🏹</div><div class="mc-title">Trial of Apollo</div><div class="mc-desc">Gain 50 Followers. The god of light shines on those who inspire others.</div><div class="mc-rew">☀️ Title: Light of the Arena</div></div>
+</div>
+
+<div class="cta">
+  <h2>ENTER THE <span>ARENA</span></h2>
+  <p>Thousands of Titans are already forging their legend. Will you rise?</p>
+  <div class="cta-row"><input type="email" class="cta-input" placeholder="your@email.com"><button class="btn btn-arena btn-hero" onclick="openModal('signup')">⚔ Rise as a Titan</button></div>
+</div>
+
+<footer>
+  <div class="foot-logo">⚡ TITAN OF POKER</div>
+  <ul class="foot-links"><li><a href="#">Rise as a Titan</a></li><li><a href="#">Conquests</a></li><li><a href="#">Hall of Titans</a></li><li><a href="#">Titan Trials</a></li><li><a href="#">Contact</a></li></ul>
+  <div class="foot-copy">© 2026 Titan of Poker — All rights reserved</div>
+</footer>
+</div>
+
+<!-- ════ CONQUESTS PAGE ════ -->
+<div id="page-conquests" class="page" style="padding-top:80px">
+  <div class="sec-hdr"><div class="sec-tag">⚔ Mount Olympus</div><div class="sec-title">ALL <span>CONQUESTS</span></div></div>
+  <div class="arena-sec">
+    <div class="arena-hdr"><div></div><div class="filters"><button class="fb active">All</button><button class="fb">PLO</button><button class="fb">NLH</button><button class="fb">MTT</button><button class="fb">SNG</button><button class="fb">Heads Up</button><button class="fb">👑 Gods</button></div></div>
+    <div class="g-grid">
+      <div class="gc" onclick="showProfile('THRINAKIE')"><div class="ct"><div class="gav">🇫🇷</div><div><div class="gn">THRINAKIE</div><div class="gl">France · Winamax</div></div><div class="grb r-titan">🔥 Titan</div></div><div class="cb"><div class="bt">€10 → €10,000</div><div class="bf">PLO Cash</div><div><div class="prog-lbl"><span class="cur">€182</span><span class="tgt">/ €10,000</span></div><div class="ptrack"><div class="pfill" style="width:1.82%"></div></div></div><div class="cmeta"><span>⚔ 23 conquests</span><span class="roi">+1,720%</span></div></div></div>
+      <div class="gc" onclick="showProfile('CARLOSVP')"><div class="ct"><div class="gav">🇧🇷</div><div><div class="gn">CARLOSVP</div><div class="gl">Brazil · PokerStars</div></div><div class="grb r-elder">⚡ Elder Titan</div></div><div class="cb"><div class="bt">$50 → $5,000</div><div class="bf">NL10 Cash</div><div><div class="prog-lbl"><span class="cur">$3,147</span><span class="tgt">/ $5,000</span></div><div class="ptrack"><div class="pfill" style="width:62.9%"></div></div></div><div class="cmeta"><span>⚔ 187 conquests</span><span class="roi">+6,194%</span></div></div></div>
+      <div class="gc" onclick="showProfile('BERLINER_K')"><div class="ct"><div class="gav">🇩🇪</div><div><div class="gn">BERLINER_K</div><div class="gl">Germany · PartyPoker</div></div><div class="grb r-warrior">🛡 Warrior</div></div><div class="cb"><div class="bt">€100 → €10,000</div><div class="bf">NL25 Cash</div><div><div class="prog-lbl"><span class="cur">€4,120</span><span class="tgt">/ €10,000</span></div><div class="ptrack"><div class="pfill" style="width:41.2%"></div></div></div><div class="cmeta"><span>⚔ 94 conquests</span><span class="roi">+4,020%</span></div></div></div>
+      <div class="gc" onclick="showProfile('ACE_GRINDER')"><div class="ct"><div class="gav">🇺🇸</div><div><div class="gn">ACE_GRINDER</div><div class="gl">USA · GGPoker</div></div><div class="grb r-mortal">⚔ Mortal</div></div><div class="cb"><div class="bt">$25 → $10,000</div><div class="bf">NL5→NL50</div><div><div class="prog-lbl"><span class="cur">$890</span><span class="tgt">/ $10,000</span></div><div class="ptrack"><div class="pfill" style="width:8.9%"></div></div></div><div class="cmeta"><span>⚔ 51 conquests</span><span class="roi">+3,460%</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ HALL OF TITANS ════ -->
+<div id="page-hall" class="page" style="padding-top:80px">
+  <div class="sec-hdr"><div class="sec-tag">🏛 Hall of the Immortals</div><div class="sec-title">THE <span>HALL OF TITANS</span></div><div class="sec-sub">Only those who conquer their challenge are enshrined here for eternity</div></div>
+  <div class="pth-sec">
+    <table class="pth-tbl">
+      <thead><tr><th>#</th><th>Titan</th><th>Battle</th><th>Progress</th><th>Rank</th><th>Multiplier</th><th>Conquests</th></tr></thead>
+      <tbody id="rankingsBody">
+        <tr onclick="showProfile('CARLOSVP')"><td class="p-rank gold-r">I</td><td><div style="display:flex;align-items:center;gap:10px"><span>🇧🇷</span><span style="font-family:'Cinzel',serif">CARLOSVP</span></div></td><td><span style="font-family:'Share Tech Mono',monospace;color:var(--gold)">$50→$5K</span></td><td>62.9%</td><td><span class="p-badge" style="color:var(--crimson2);border-color:rgba(192,57,43,0.3)">⚡ Elder Titan</span></td><td style="font-family:'Cinzel',serif;color:var(--gold)">×62.9</td><td>187</td></tr>
+        <tr onclick="showProfile('BERLINER_K')"><td class="p-rank silver-r">II</td><td><div style="display:flex;align-items:center;gap:10px"><span>🇩🇪</span><span style="font-family:'Cinzel',serif">BERLINER_K</span></div></td><td><span style="font-family:'Share Tech Mono',monospace;color:var(--gold)">€100→€10K</span></td><td>41.2%</td><td><span class="p-badge" style="color:var(--gold);border-color:rgba(201,168,76,0.3)">🛡 Warrior</span></td><td style="font-family:'Cinzel',serif;color:var(--gold)">×41.2</td><td>94</td></tr>
+        <tr onclick="showProfile('THRINAKIE')"><td class="p-rank bronze-r">III</td><td><div style="display:flex;align-items:center;gap:10px"><span>🇫🇷</span><span style="font-family:'Cinzel',serif">THRINAKIE</span></div></td><td><span style="font-family:'Share Tech Mono',monospace;color:var(--gold)">€10→€10K</span></td><td>1.82%</td><td><span class="p-badge" style="color:var(--teal);border-color:rgba(0,184,148,0.3)">🔥 Titan</span></td><td style="font-family:'Cinzel',serif;color:var(--gold)">×18.2</td><td>23</td></tr>
+        <tr onclick="showProfile('ACE_GRINDER')"><td class="p-rank">IV</td><td><div style="display:flex;align-items:center;gap:10px"><span>🇺🇸</span><span style="font-family:'Cinzel',serif">ACE_GRINDER</span></div></td><td><span style="font-family:'Share Tech Mono',monospace;color:var(--gold)">$25→$10K</span></td><td>8.9%</td><td><span class="p-badge" style="color:var(--muted);border-color:var(--border)">⚔ Mortal</span></td><td style="font-family:'Cinzel',serif;color:var(--gold)">×35.6</td><td>51</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════ SANCTUM ════ -->
+<div id="page-forge" class="page" style="padding-top:80px">
+<div class="sw">
+  <div class="s-hero">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="s-av">🇫🇷</div>
+        <div><div class="s-name">THRINAKIE</div><div class="s-rank">🔥 Titan · 47 Followers · France</div></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-ghost" onclick="openModal('log')">⚔ Log Conquest</button>
+        <button class="btn btn-gold">Share Sanctum 🔗</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bb" id="battleBanner">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+      <div>
+        <div class="bb-name" id="bb-title">€10 → €10,000</div>
+        <div class="bb-sub">PLO Cash · Winamax · Started March 15, 2026</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:7px;background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.2);border-radius:3px;padding:5px 11px">
+            <span>📅</span><div><div id="dayCount" style="font-family:'Cinzel',serif;font-size:19px;color:var(--gold);line-height:1">77</div><div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)">Days of Conquest</div></div>
+          </div>
+          <div id="statusBadge" style="display:flex;align-items:center;gap:6px;background:rgba(0,184,148,0.07);border:1px solid rgba(0,184,148,0.22);border-radius:3px;padding:5px 11px">
+            <span id="statusDot" style="width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block;animation:blink 1.5s infinite"></span>
+            <span id="statusLbl" style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal)">Active</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:9px">
+        <div><div class="bb-pct" id="bb-pct">1.82<span style="font-size:16px;color:var(--muted)">%</span></div><div style="font-size:11px;color:var(--muted);letter-spacing:1px">TO SUPREMACY</div></div>
+        <button id="pauseBtn" onclick="togglePause()" style="display:flex;align-items:center;gap:5px;padding:6px 13px;border-radius:3px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all 0.2s">⏸ Pause Battle</button>
+      </div>
+    </div>
+    <div class="bb-track"><div class="bb-fill" id="bb-fill" style="width:1.82%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:12px"><span style="color:var(--teal)" id="bb-cur">€182.40 current</span><span style="color:var(--muted)" id="bb-tgt">€10,000 goal</span></div>
+  </div>
+
+  <input type="hidden" id="currentChallId">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kl">Total Profit</div><div class="kv" id="kpi-profit" style="color:var(--teal)">+€172</div><div class="ks">Since day 1</div></div>
+    <div class="kpi"><div class="kl">Conquests</div><div class="kv" id="kpi-battles" style="color:var(--gold)">23</div><div class="ks">77 hours fought</div></div>
+    <div class="kpi"><div class="kl">Win Rate</div><div class="kv" style="color:var(--teal)">+8.4</div><div class="ks">bb/100 hands</div></div>
+    <div class="kpi"><div class="kl">Best Battle</div><div class="kv" id="kpi-best" style="color:var(--gold)">+€38</div><div class="ks">Best conquest</div></div>
+    <div class="kpi"><div class="kl">Worst Battle</div><div class="kv" id="kpi-worst" style="color:var(--crimson2)">−€18</div><div class="ks">Worst conquest</div></div>
+    <div class="kpi"><div class="kl">Multiplier</div><div class="kv" id="kpi-multi" style="color:var(--gold)">×18.2</div><div class="ks">From start</div></div>
+  </div>
+
+  <div class="s-main">
+    <div class="chart-card">
+      <div class="card-ttl">Bankroll Chronicle <span class="ct-badge">ALL TIME</span></div>
+      <canvas id="sanctumChart" height="240"></canvas>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="side-card">
+        <div class="side-ttl">⚔ Log Conquest</div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div class="lr"><div><div class="ll">Date</div><input class="li" type="date" id="logDate"></div><div><div class="ll">Stakes</div><select class="ls" id="sanctumStakesSelect"><option>PLO2</option><option>PLO5</option><option>PLO10</option><option>NL2</option><option>NL5</option><option>NL10</option><option>MTT</option></select></div></div>
+          <div class="lr"><div><div class="ll">Result (€)</div><input class="li" type="number" placeholder="+12.50" id="logResult"></div><div><div class="ll">Duration</div><input class="li" type="text" placeholder="2h30"></div></div>
+          <div><div class="ll">War notes</div><input class="li" type="text" placeholder="What happened..."></div>
+          <button class="btn btn-arena" style="width:100%;padding:9px" onclick="addBattle()">Record Conquest</button>
+        </div>
+      </div>
+      <div class="side-card">
+        <div class="side-ttl">🔱 Titan Trials</div>
+        <div class="ms done"><span style="font-size:15px;width:20px">✅</span><div><div style="font-size:13px;font-weight:700">Trial of Hermes</div><div style="font-size:11px;color:var(--muted)">10 conquests ✓</div></div></div>
+        <div class="ms next"><span style="font-size:15px;width:20px">⚡</span><div><div style="font-size:13px;font-weight:700">Trial of Ares</div><div style="font-size:11px;color:var(--muted)">Victory streak 3/5</div></div></div>
+        <div class="ms"><span style="font-size:15px;width:20px">🔒</span><div><div style="font-size:13px;font-weight:700">Trial of Zeus</div><div style="font-size:11px;color:var(--muted)">×100 bankroll</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bt-card">
+    <div class="bt-hdr"><div style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:2px;text-transform:uppercase">⚔ Conquest History</div><div style="display:flex;gap:8px"><button class="fb active">All</button><button class="fb">Victories</button><button class="fb">Defeats</button></div></div>
+    <div class="brow hdr"><span>Date</span><span>Stakes</span><span>Hands</span><span>Duration</span><span>Result</span><span>Bankroll</span></div>
+    <div id="battlesList"></div>
+  </div>
+
+  <div class="bt-card" style="margin-top:18px">
+    <div class="bt-hdr"><div style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:2px;text-transform:uppercase">📜 Titan Codex</div><button class="btn btn-gold" style="padding:5px 13px;font-size:11px" onclick="document.getElementById('jForm').style.display=document.getElementById('jForm').style.display==='none'?'block':'none'">+ New Entry</button></div>
+    <div id="jForm" style="display:none;padding:16px 20px;border-bottom:1px solid rgba(201,168,76,0.1);background:rgba(201,168,76,0.02)">
+      <input class="li" type="text" id="jTitle" placeholder="Entry title..." style="margin-bottom:8px;width:100%">
+      <textarea class="li" id="jText" rows="3" maxlength="600" placeholder="Chronicle your battle..." style="resize:none;line-height:1.6;width:100%"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px">
+        <span style="font-size:11px;color:var(--muted)"><span id="jCount">0</span>/600</span>
+        <div style="display:flex;gap:8px">
+          <select class="ls" style="width:auto;padding:5px 9px" id="jMood"><option>🔥 Victorious</option><option>💪 Motivated</option><option>😤 Frustrated</option><option>🧠 Learning</option><option>⚡ Dominant</option></select>
+          <button class="btn btn-gold" style="padding:6px 13px;font-size:11px" onclick="publishCodex()">Publish</button>
+        </div>
+      </div>
+    </div>
+    <div id="journalContainer"></div>
+  </div>
+
+  <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
+    <div class="share-bar" style="background:rgba(0,100,50,0.05);border-color:rgba(0,184,148,0.18)">
+      <span style="font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;white-space:nowrap">📤 Export :</span>
+      <span style="font-size:13px;color:var(--muted);flex:1">Download your conquest chronicles</span>
+      <button class="btn btn-ghost" onclick="exportCSV()" style="white-space:nowrap">📄 CSV</button>
+      <button class="btn" onclick="exportExcel()" style="white-space:nowrap;background:rgba(33,115,70,0.15);border:1px solid rgba(33,115,70,0.4);color:#4ec97a;font-weight:700">📊 Excel</button>
+    </div>
+    <div class="share-bar">
+      <span style="font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;white-space:nowrap">Public URL :</span>
+      <div class="share-url">titanofpoker.com/titan/THRINAKIE</div>
+      <button class="btn btn-ghost" style="white-space:nowrap" onclick="this.textContent='Copied ✓';setTimeout(()=>this.textContent='Copy Link',2000)">Copy Link</button>
+      <button class="btn btn-arena" style="white-space:nowrap">Share ⚔</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════ PUBLIC PROFILE ════ -->
+<div id="page-profile" class="page" style="padding-top:80px">
+<div class="pw">
+  <button class="back-btn" id="backBtn">← Return to Arena</button>
+  <div class="pub-hero">
+    <div class="pub-banner"><div class="pub-deco">⚔ TITAN ⚔</div></div>
+    <div class="pub-body">
+      <div class="pub-av-row">
+        <div style="display:flex;align-items:flex-end;gap:14px">
+          <div class="pub-av" id="pubAv">🇫🇷</div>
+          <div><div class="pub-name" id="pubName">THRINAKIE</div><div class="pub-rank" id="pubRank">🔥 Titan</div></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="followTop" onclick="toggleFollow(this)">♡ Follow this Titan</button>
+          <button class="btn btn-arena" onclick="openModal('signup')">🔔 War Alerts</button>
+        </div>
+      </div>
+      <div class="bio" id="pubBio">—</div>
+      <div class="socials" id="pubSocials"></div>
+    </div>
+  </div>
+
+  <div class="pub-stats" id="pubStats">
+    <div class="ps"><div class="psv" style="color:var(--teal)">€182</div><div class="psl">Bankroll</div></div>
+    <div class="ps"><div class="psv" style="color:var(--gold)">+€172</div><div class="psl">Profit</div></div>
+    <div class="ps"><div class="psv" style="color:var(--teal)">23</div><div class="psl">Conquests</div></div>
+    <div class="ps"><div class="psv" style="color:var(--gold)">×18.2</div><div class="psl">Multiplier</div></div>
+    <div class="ps"><div class="psv" style="color:var(--teal)" id="pubDays">77</div><div class="psl">Days of Conquest</div></div>
+    <div class="ps"><div class="psv" style="color:var(--gold)">1.82%</div><div class="psl">To Supremacy</div></div>
+  </div>
+
+  <div class="pub-2col">
+    <div>
+      <div class="pub-box">
+        <div class="pub-bttl" id="pubChalTitle">⚔ €10 → €10,000</div>
+        <div style="font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px" id="pubChalSub">PLO Cash · Winamax</div>
+        <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:7px;background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.2);border-radius:3px;padding:5px 11px">
+            <span>📅</span><div><div style="font-family:'Cinzel',serif;font-size:17px;color:var(--gold);line-height:1" id="pubDayCount">77</div><div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)">Days of Conquest</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;background:rgba(0,184,148,0.07);border:1px solid rgba(0,184,148,0.22);border-radius:3px;padding:5px 11px">
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block;animation:blink 1.5s infinite"></span>
+            <span style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal)">Active</span>
+          </div>
+        </div>
+        <div style="height:7px;background:var(--surface2);border-radius:4px;overflow:hidden;margin-bottom:7px"><div id="pubBar" style="height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:4px;width:1.82%"></div></div>
+        <div style="display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:12px"><span style="color:var(--teal)" id="pubCur">€182.40</span><span style="color:var(--muted)" id="pubTgt">€10,000 goal</span></div>
+      </div>
+      <div class="pub-box">
+        <div class="pub-bttl">⚔ Recent Conquests</div>
+        <div class="pub-srow"><div><div style="font-size:11px;color:var(--muted);font-family:'Share Tech Mono',monospace">May 28</div><div style="font-weight:700">PLO2 · Winamax</div></div><div class="pos">+€14.20</div></div>
+        <div class="pub-srow"><div><div style="font-size:11px;color:var(--muted);font-family:'Share Tech Mono',monospace">May 27</div><div style="font-weight:700">PLO2 · Winamax</div></div><div class="neg">−€6.80</div></div>
+        <div class="pub-srow"><div><div style="font-size:11px;color:var(--muted);font-family:'Share Tech Mono',monospace">May 26</div><div style="font-weight:700">PLO2 · Winamax</div></div><div class="pos">+€22.50</div></div>
+        <div class="pub-srow"><div><div style="font-size:11px;color:var(--muted);font-family:'Share Tech Mono',monospace">May 18 🔥</div><div style="font-weight:700">PLO2 · Winamax</div></div><div class="pos">+€38.00</div></div>
+      </div>
+      <div class="pub-box">
+        <div class="pub-bttl">📜 Titan Codex</div>
+        <div class="j-entry"><div style="display:flex;justify-content:space-between"><div style="font-weight:700;font-size:13px;color:var(--text)">🔥 First great victory — €38 battle!</div><div style="font-size:11px;color:var(--muted)">May 18</div></div><div style="font-size:13px;color:var(--muted);line-height:1.6;margin:5px 0">What a battle. Hit top set three times in a row. The discipline is finally paying off. I can feel my game evolving with every session.</div><div style="font-size:11px;color:var(--muted)">⚡ Victorious · 47 reads</div></div>
+        <div class="j-entry"><div style="display:flex;justify-content:space-between"><div style="font-weight:700;font-size:13px;color:var(--text)">😤 3-battle downswing — I survived</div><div style="font-size:11px;color:var(--muted)">May 10</div></div><div style="font-size:13px;color:var(--muted);line-height:1.6;margin:5px 0">PLO variance is brutal. Three defeats in a row. Reviewed hands, found leaks with top pair on wet boards. The arena does not forgive weakness — back to basics.</div><div style="font-size:11px;color:var(--muted)">🧠 Learning · 31 reads</div></div>
+        <div class="j-entry" style="border-bottom:none"><div style="display:flex;justify-content:space-between"><div style="font-weight:700;font-size:13px;color:var(--text)">⚔ Day 1 — I enter the Arena</div><div style="font-size:11px;color:var(--muted)">Mar 15</div></div><div style="font-size:13px;color:var(--muted);line-height:1.6;margin:5px 0">Starting bankroll: €10. The challenge: €10,000. 100 buy-in rule. Solid ranges. Iron discipline. Let the battle begin.</div><div style="font-size:11px;color:var(--muted)">💪 Motivated · 89 reads</div></div>
+      </div>
+      <div class="pub-box">
+        <div class="pub-bttl">💬 Titan Council (14)</div>
+        <div class="cmt"><div style="display:flex;justify-content:space-between"><span class="ca">CARLOSVP 🇧🇷</span><span class="cd">May 28</span></div><div class="ct2">Incredible grind! PLO is brutal at the start, keep fighting ⚔</div></div>
+        <div class="cmt"><div style="display:flex;justify-content:space-between"><span class="ca">BERLINER_K 🇩🇪</span><span class="cd">May 26</span></div><div class="ct2">Watched your stream Sunday — that river bluff catch was legendary 🔥</div></div>
+        <div class="cmt"><div style="display:flex;justify-content:space-between"><span class="ca">POKERGRRL 🇨🇦</span><span class="cd">May 24</span></div><div class="ct2">Just found your channel — subscribed! More PLO hand reviews please 🙏</div></div>
+        <div style="display:flex;gap:8px;margin-top:12px"><input class="cmti" type="text" placeholder="Join the war council... (login required)"><button class="btn btn-gold" style="padding:8px 13px;font-size:11px">Send</button></div>
+      </div>
+    </div>
+    <div class="pub-sidebar">
+      <div class="pw-widget">
+        <div class="pw-ttl">👥 Followers</div>
+        <div style="display:flex;gap:22px;margin-bottom:12px">
+          <div style="text-align:center"><div style="font-family:'Cinzel',serif;font-size:20px;color:var(--gold)" id="pubFollowers">47</div><div style="font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase">Followers</div></div>
+          <div style="text-align:center"><div style="font-family:'Cinzel',serif;font-size:20px;color:var(--teal)">12</div><div style="font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase">Following</div></div>
+        </div>
+        <button class="fol-btn" id="mainFolBtn" onclick="toggleFollow(this)">♡ Follow this Titan</button>
+      </div>
+      <div class="pw-widget" id="schedWidget" style="display:none">
+        <div class="pw-ttl">📺 Live Conquests</div>
+        <div id="schedContent"></div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:7px" id="schedBtns"></div>
+      </div>
+      <div class="pw-widget">
+        <div class="pw-ttl">🏛 Titan Trials</div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid rgba(30,37,53,0.5)"><span>🏃 Trial of Hermes</span><span style="color:var(--teal)">✅</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid rgba(30,37,53,0.5)"><span>⚔ Trial of Ares</span><span style="color:var(--gold)">3/5</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:7px 0"><span>🦉 Trial of Athena</span><span style="color:var(--teal)">✅</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════ MODALS ════ -->
+<div class="mo" id="modal-login" onclick="closeModal('login')">
+  <div class="md" onclick="event.stopPropagation()">
+    <div class="mh"><div class="mt">RISE AS A TITAN</div><button class="mc2" onclick="closeModal('login')">✕</button></div>
+    <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="your@email.com"></div>
+    <div class="fg"><label class="fl">Password</label><input class="fi" type="password" placeholder="••••••••"></div>
+    <button class="btn btn-arena" style="width:100%;padding:12px;font-size:12px">⚡ Rise</button>
+    <div style="text-align:center;margin-top:13px;font-size:13px;color:var(--muted)">No account? <a href="#" style="color:var(--gold)" onclick="closeModal('login');openModal('signup')">Rise as a Titan →</a></div>
+  </div>
+</div>
+
+<div class="mo" id="modal-signup" onclick="closeModal('signup')">
+  <div class="md" style="width:510px;max-width:94vw" onclick="event.stopPropagation()">
+    <div class="mh"><div class="mt" id="signupTitle">JOIN MOUNT OLYMPUS</div><button class="mc2" onclick="closeModal('signup')">✕</button></div>
+    <div id="step1">
+      <p style="color:var(--muted);font-size:14px;margin-bottom:20px;line-height:1.6">Choose your path, warrior.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+        <div onclick="choosePath('gladiator')" style="border:1px solid var(--border);border-radius:4px;padding:18px;cursor:pointer;text-align:center;transition:all 0.2s" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:34px;margin-bottom:7px">⚔️</div>
+          <div style="font-family:'Cinzel',serif;font-size:13px;color:var(--gold);margin-bottom:5px">TITAN</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.5">I rise. I forge my legend and conquer the rankings.</div>
+        </div>
+        <div onclick="choosePath('spectator')" style="border:1px solid var(--border);border-radius:4px;padding:18px;cursor:pointer;text-align:center;transition:all 0.2s" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:34px;margin-bottom:7px">🏛️</div>
+          <div style="font-family:'Cinzel',serif;font-size:13px;color:var(--marble);margin-bottom:5px">SPECTATOR</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.5">I watch from above. I follow Titans and cheer their rise.</div>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:11px;color:var(--muted)">You can always enter the arena later.</div>
+    </div>
+    <div id="gladForm" style="display:none;max-height:68vh;overflow-y:auto">
+      <div style="color:var(--muted);font-size:12px;cursor:pointer;margin-bottom:14px" onclick="backStep1()">← Back</div>
+      <div style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:3px;padding:9px 13px;margin-bottom:16px;font-size:12px;color:var(--gold)">⚔ Mortal account — dashboard, battle tracker & public profile</div>
+      <div id="signupError" style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);border-radius:3px;padding:8px 12px;font-size:12px;color:var(--crimson2);margin-bottom:14px"></div>
+      <div class="fr2"><div class="fg"><label class="fl">Titan Name</label><input class="fi" type="text" id="signupUsername" placeholder="THRINAKIE"></div><div class="fg"><label class="fl">Nation</label><input class="fi" type="text" id="signupCountry" placeholder="🇫🇷 France"></div></div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" type="email" id="signupEmail" placeholder="your@email.com"></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" type="password" id="signupPassword" placeholder="••••••••"></div>
+      <div style="border-top:1px solid rgba(201,168,76,0.15);margin:16px 0;padding-top:16px">
+        <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:12px">◆ CHOOSE YOUR BATTLE</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px">
+          <div class="tpl-card" onclick="selTpl(this,'classic')"><div style="font-size:16px;margin-bottom:3px">🏆</div><div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold)">CLASSIC 10K</div><div style="font-size:10px;color:var(--muted);margin-top:2px">€10→€10,000 · Libre</div></div>
+          <div class="tpl-card" onclick="selTpl(this,'cashgame')"><div style="font-size:16px;margin-bottom:3px">💰</div><div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold)">CASH GAME</div><div style="font-size:10px;color:var(--muted);margin-top:2px">BK & objectif libres</div></div>
+          <div class="tpl-card" onclick="selTpl(this,'mtt')"><div style="font-size:16px;margin-bottom:3px">🎯</div><div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold)">MTT</div><div style="font-size:10px;color:var(--muted);margin-top:2px">Tournois · ROI & ITM</div></div>
+          <div class="tpl-card" onclick="selTpl(this,'sng')"><div style="font-size:16px;margin-bottom:3px">⚡</div><div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold)">SIT & GO</div><div style="font-size:10px;color:var(--muted);margin-top:2px">Volume & ROI trackés</div></div>
+          <div class="tpl-card" onclick="selTpl(this,'headsup')"><div style="font-size:16px;margin-bottom:3px">⚔️</div><div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold)">HEADS UP</div><div style="font-size:10px;color:var(--muted);margin-top:2px">1vs1 · Win rate tracké</div></div>
+          <div class="tpl-card" onclick="selTpl(this,'trident')"><div style="font-size:16px;margin-bottom:3px">🔱</div><div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold)">TRIDENT</div><div style="font-size:10px;color:var(--muted);margin-top:2px">Cash+MTT+SNG</div></div>
+          <div class="tpl-card" onclick="selTpl(this,'custom')" style="grid-column:span 2;text-align:center"><div style="font-size:16px;margin-bottom:3px">⚙️</div><div style="font-family:'Cinzel',serif;font-size:11px;color:var(--muted)">CUSTOM — Forge your own destiny</div></div>
+        </div>
+        <div id="tplF" style="display:none">
+          <div id="tplBanner" style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:3px;padding:8px 12px;margin-bottom:11px;font-size:12px;color:var(--gold)"></div>
+          <div class="fr2"><div class="fg"><label class="fl">Bankroll départ</label><input class="fi" type="text" id="tS"></div><div class="fg"><label class="fl">Objectif</label><input class="fi" type="text" id="tG"></div></div>
+          <div class="fg"><label class="fl">Date de démarrage</label><input class="fi" type="date" id="tDate"></div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(201,168,76,0.15);margin:16px 0;padding-top:16px">
+        <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:9px">◆ YOUR LEGEND (optionnel)</div>
+        <textarea class="fi" rows="3" maxlength="400" placeholder="Tell your story — who you are, why this challenge..." id="bioInput" style="resize:none;line-height:1.5"></textarea>
+        <div style="text-align:right;font-size:11px;color:var(--muted);margin-top:3px"><span id="bioC">0</span>/400</div>
+      </div>
+      <button class="btn btn-arena" id="signupBtn" style="width:100%;padding:12px;font-size:12px" onclick="submitSignup('titan')">⚡ Rise as a Titan</button>
+    </div>
+    <div id="specForm" style="display:none">
+      <div style="color:var(--muted);font-size:12px;cursor:pointer;margin-bottom:14px" onclick="backStep1()">← Back</div>
+      <div style="background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.15);border-radius:3px;padding:9px 13px;margin-bottom:16px;font-size:12px;color:var(--marble)">🏛 Spectator — Follow gladiators, get alerts, join the war council</div>
+      <div class="fg"><label class="fl">Your Name</label><input class="fi" type="text" placeholder="PokerFan_99"></div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="your@email.com"></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" type="password" placeholder="••••••••"></div>
+      <div style="border-top:1px solid rgba(201,168,76,0.15);margin:16px 0;padding-top:16px">
+        <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:11px">◆ ALERT PREFERENCES</div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:13px">
+          <label style="display:flex;align-items:center;gap:9px;cursor:pointer"><input type="checkbox" checked style="accent-color:var(--gold)"> Notify when a gladiator I follow reaches a new rank</label>
+          <label style="display:flex;align-items:center;gap:9px;cursor:pointer"><input type="checkbox" checked style="accent-color:var(--gold)"> Notify when a gladiator I follow goes live</label>
+          <label style="display:flex;align-items:center;gap:9px;cursor:pointer"><input type="checkbox" style="accent-color:var(--gold)"> Weekly digest — top conquests of the week</label>
+        </div>
+      </div>
+      <button class="btn btn-gold" style="width:100%;padding:12px;font-size:12px;border:none" onclick="submitSignup('spectator')">🏛 Watch the Titans</button>
+    </div>
+  </div>
+</div>
+
+<div class="mo" id="modal-log" onclick="closeModal('log')">
+  <div class="md" onclick="event.stopPropagation()">
+    <div class="mh"><div class="mt">⚔ LOG CONQUEST</div><button class="mc2" onclick="closeModal('log')">✕</button></div>
+    <div class="fr2"><div class="fg"><label class="fl">Date</label><input class="fi" type="date"></div><div class="fg"><label class="fl">Stakes</label><select class="fs"><option>PLO2</option><option>PLO5</option><option>NL2</option><option>NL5</option><option>NL10</option></select></div></div>
+    <div class="fr2"><div class="fg"><label class="fl">Result (€)</label><input class="fi" type="number" placeholder="+14.20"></div><div class="fg"><label class="fl">Duration</label><input class="fi" placeholder="2h30"></div></div>
+    <div class="fg"><label class="fl">Battle Notes</label><input class="fi" placeholder="What happened in this battle..."></div>
+    <button class="btn btn-arena" style="width:100%;padding:12px;font-size:12px" onclick="closeModal('log')">⚔ Record Conquest</button>
+  </div>
+</div>
+
+<script>
+const battles=[
+  {date:'May 28',stakes:'PLO2',hands:380,dur:'2h10',result:+14.20,bk:182.40,note:''},
+  {date:'May 27',stakes:'PLO2',hands:290,dur:'1h45',result:-6.80,bk:168.20,note:'Overplayed top pair on a wet board'},
+  {date:'May 26',stakes:'PLO2',hands:450,dur:'2h50',result:+22.50,bk:175.00,note:''},
+  {date:'May 23',stakes:'PLO2',hands:310,dur:'2h00',result:+8.40,bk:152.50,note:''},
+  {date:'May 20',stakes:'PLO2',hands:420,dur:'2h30',result:-12.10,bk:144.10,note:''},
+  {date:'May 18',stakes:'PLO2',hands:510,dur:'3h15',result:+38.00,bk:156.20,note:'🔥 Greatest battle so far!'},
+  {date:'May 14',stakes:'PLO2',hands:350,dur:'2h00',result:+11.20,bk:118.20,note:''},
+  {date:'May 10',stakes:'PLO2',hands:400,dur:'2h20',result:+6.50,bk:107.00,note:''},
+  {date:'May 5',stakes:'PLO2',hands:280,dur:'1h40',result:-8.30,bk:100.50,note:''},
+  {date:'May 2',stakes:'PLO2',hands:460,dur:'2h45',result:+18.80,bk:108.80,note:'🎯 Reached ×10 Titan rank!'},
+];
+const journal=[
+  {date:'May 18',title:'🔥 First great victory — €38 battle!',text:'What a battle. Hit top set three times. The discipline is paying off.',mood:'⚡',reads:47},
+  {date:'May 10',title:'😤 3-battle downswing — I survived',text:'PLO variance is brutal. Three defeats. Reviewed hands, found leaks.',mood:'🧠',reads:31},
+  {date:'Mar 15',title:'⚔ Day 1 — I enter the Arena',text:'Starting bankroll: €10. 100 buy-in rule. Solid ranges. Let the battle begin.',mood:'💪',reads:89},
+];
+const players={
+  THRINAKIE:{av:'🇫🇷',name:'THRINAKIE',rank:'🔥 Titan',bio:`Hi, I'm <strong>Paul</strong>, 35 years old. I've played poker since 2006. I'm taking on the challenge of turning <strong>€10 into €10,000</strong> in PLO Cash on Winamax. I document every battle.<br><br>Watch me live on <strong>Twitch & YouTube every Saturday & Sunday from 5pm</strong>. Come join the war! 🎯`,socials:[['🟣 Twitch — THRINAKIE','twitch'],['▶ YouTube — THRINAKIE Poker','youtube'],['📅 Sat & Sun · 17h00','schedule']],chal:'⚔ €10 → €10,000',sub:'PLO Cash · Winamax · 77 hours fought',cur:'€182.40',tgt:'€10,000 goal',pct:'1.82%',fol:47,sched:true},
+  CARLOSVP:{av:'🇧🇷',name:'CARLOSVP',rank:'⚡ Elder Titan',bio:`I'm <strong>Carlos</strong>, 28, from São Paulo. Semi-pro since 2022. Challenge: <strong>$50 to $5,000</strong> on PokerStars NL10.`,socials:[['▶ YouTube — CarlosVP Poker','youtube']],chal:'⚔ $50 → $5,000',sub:'NL10 Cash · PokerStars · 187 conquests',cur:'$3,147',tgt:'$5,000 goal',pct:'62.9%',fol:312,sched:false},
+  BERLINER_K:{av:'🇩🇪',name:'BERLINER_K',rank:'🛡 Warrior',bio:`I'm <strong>Klaus</strong>, 42, Berlin. Challenge: <strong>€100 to €10,000</strong> on PartyPoker NL25. Iron bankroll management.`,socials:[['▶ YouTube — BerlinerK Poker','youtube']],chal:'⚔ €100 → €10,000',sub:'NL25 Cash · PartyPoker · 94 conquests',cur:'€4,120',tgt:'€10,000 goal',pct:'41.2%',fol:89,sched:false},
+  ACE_GRINDER:{av:'🇺🇸',name:'ACE_GRINDER',rank:'⚔ Mortal',bio:`I'm <strong>Jake</strong>, 31, Texas. Challenge: <strong>$25 to $10,000</strong> on GGPoker. Goal: NL100 by year end.`,socials:[['🐦 Twitter — @AceGrinder_TX','schedule']],chal:'⚔ $25 → $10,000',sub:'NL5→NL50 · GGPoker · 51 conquests',cur:'$890',tgt:'$10,000 goal',pct:'8.9%',fol:56,sched:false},
+};
+
+let origin='home';
+function showPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const map={home:'page-home',conquests:'page-conquests',pantheon:'page-hall',sanctum:'page-forge',profile:'page-profile'};
+  document.getElementById(map[n]||'page-home').classList.add('active');
+  window.scrollTo(0,0);
+  if(n==='sanctum')setTimeout(drawChart,60);
+}
+function openModal(n){
+  if(n==='signup'){document.getElementById('step1').style.display='block';document.getElementById('gladForm').style.display='none';document.getElementById('specForm').style.display='none';document.getElementById('signupTitle').textContent='JOIN MOUNT OLYMPUS';}
+  document.getElementById('modal-'+n).classList.add('open');
+}
+function closeModal(n){document.getElementById('modal-'+n).classList.remove('open')}
+function choosePath(t){document.getElementById('step1').style.display='none';if(t==='gladiator'){document.getElementById('gladForm').style.display='block';document.getElementById('signupTitle').textContent='⚔ TITAN ACCOUNT';}else{document.getElementById('specForm').style.display='block';document.getElementById('signupTitle').textContent='🏛 SPECTATOR ACCOUNT';}}
+function backStep1(){document.getElementById('step1').style.display='block';document.getElementById('gladForm').style.display='none';document.getElementById('specForm').style.display='none';document.getElementById('signupTitle').textContent='JOIN MOUNT OLYMPUS';}
+
+const tpls={classic:{b:'🏆 Classic 10K',s:'€10',g:'€10,000'},cashgame:{b:'💰 Cash Game',s:'',g:''},mtt:{b:'🎯 MTT',s:'',g:''},sng:{b:'⚡ Sit & Go',s:'',g:''},headsup:{b:'⚔ Heads Up',s:'',g:''},trident:{b:'🔱 Trident',s:'',g:''},custom:{b:'⚙️ Custom',s:'',g:''}};
+function selTpl(el,k){document.querySelectorAll('.tpl-card').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');const t=tpls[k];document.getElementById('tplBanner').textContent=t.b;document.getElementById('tS').value=t.s;document.getElementById('tG').value=t.g;document.getElementById('tplF').style.display='block';const d=document.getElementById('tDate');if(d)d.value=new Date().toISOString().split('T')[0];const st=document.getElementById('selectedTpl');if(st)st.value=k;}
+const bioEl=document.getElementById('bioInput');if(bioEl)bioEl.addEventListener('input',()=>document.getElementById('bioC').textContent=bioEl.value.length);
+
+function showProfile(k){
+  const p=players[k];if(!p)return;
+  origin=document.getElementById('page-conquests').classList.contains('active')?'conquests':document.getElementById('page-hall').classList.contains('active')?'pantheon':'home';
+  document.getElementById('pubAv').textContent=p.av;
+  document.getElementById('pubName').textContent=p.name;
+  document.getElementById('pubRank').textContent=p.rank;
+  document.getElementById('pubBio').innerHTML=p.bio;
+  document.getElementById('pubChalTitle').textContent=p.chal;
+  document.getElementById('pubChalSub').textContent=p.sub;
+  document.getElementById('pubCur').textContent=p.cur;
+  document.getElementById('pubTgt').textContent=p.tgt;
+  document.getElementById('pubBar').style.width=p.pct;
+  document.getElementById('pubFollowers').textContent=p.fol;
+  const days=Math.floor((new Date()-new Date('2026-03-15'))/86400000);
+  document.getElementById('pubDays').textContent=days;
+  document.getElementById('pubDayCount').textContent=days;
+  const sc=document.getElementById('pubSocials');
+  sc.innerHTML=(p.socials||[]).map(([l,t])=>`<button class="sl sl-${t}">${l}</button>`).join('');
+  const mb=document.getElementById('mainFolBtn');mb.textContent=`♡ Follow this Titan of ${p.name}`;mb.classList.remove('on');
+  const ft=document.getElementById('followTop');ft.textContent='♡ Follow this Titan';ft.classList.remove('on');
+  const sw=document.getElementById('schedWidget');
+  if(p.sched){sw.style.display='block';document.getElementById('schedContent').innerHTML=`<div class="sched-item"><div class="sday">SAT</div><div><div style="font-weight:700;font-size:13px">Live Battle 🎥</div><div style="font-size:11px;color:var(--muted)">Every Saturday · 17h00</div></div></div><div class="sched-item"><div class="sday">SUN</div><div><div style="font-weight:700;font-size:13px">Live Battle 🎥</div><div style="font-size:11px;color:var(--muted)">Every Sunday · 17h00</div></div></div>`;document.getElementById('schedBtns').innerHTML=`<button class="sl sl-twitch" style="justify-content:center">🟣 Twitch</button><button class="sl sl-youtube" style="justify-content:center">▶ YouTube</button>`;}else{sw.style.display='none';}
+  document.getElementById('backBtn').onclick=()=>showPage(origin);
+  showPage('profile');
+}
+function toggleFollow(btn){const on=btn.classList.toggle('on');if(btn.id==='mainFolBtn')btn.textContent=on?`✓ Disciple of ${document.getElementById('pubName').textContent}`:`♡ Follow this Titan of ${document.getElementById('pubName').textContent}`;else btn.textContent=on?'✓ Disciple':'♡ Follow this Titan';}
+
+function renderConquests(){
+  const c=document.getElementById('battlesList');if(!c)return;
+  c.innerHTML=battles.map(b=>`<div><div class="brow"><span style="font-family:'Share Tech Mono',monospace;color:var(--muted)">${b.date}</span><span style="font-weight:700">${b.stakes}</span><span style="color:var(--muted)">${b.hands}</span><span style="color:var(--muted)">${b.dur}</span><span style="font-family:'Share Tech Mono',monospace;font-weight:700;color:${b.result>=0?'var(--teal)':'var(--crimson2)'}">${b.result>=0?'+':''}€${Math.abs(b.result).toFixed(2)}</span><span style="font-family:'Share Tech Mono',monospace;color:var(--text)">€${b.bk.toFixed(2)}</span></div>${b.note?`<div class="bnote">📜 ${b.note}</div>`:''}</div>`).join('');
+}
+function addBattle(){
+  const r=parseFloat(document.getElementById('logResult').value),d=document.getElementById('logDate').value;
+  if(!r||!d)return;
+  conquests.unshift({date:new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric'}),stakes:'PLO2',hands:0,dur:'—',result:r,bk:conquests[0].bk+r,note:'Just logged ✓'});
+  renderConquests();drawChart();document.getElementById('logResult').value='';
+}
+function renderJournal(){
+  const c=document.getElementById('journalContainer');if(!c)return;
+  if(!journal.length){c.innerHTML='<div style="padding:22px;text-align:center;color:var(--muted)">No chronicles yet. Write your first entry. 📜</div>';return;}
+  c.innerHTML=journal.map((e,i)=>`<div class="j-entry" style="${i===0?'background:rgba(201,168,76,0.02)':''}"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px;flex-wrap:wrap;gap:7px"><div style="font-weight:700;font-size:13px;color:var(--text)">${e.title}</div><div style="font-size:11px;color:var(--muted)">${e.date}</div></div><div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:7px">${e.text}</div><div style="font-size:11px;color:var(--muted)">${e.mood} · ${e.reads} reads</div></div>`).join('');
+}
+function addJEntry(){
+  const t=document.getElementById('jTitle').value.trim(),x=document.getElementById('jText').value.trim(),m=document.getElementById('jMood').value;
+  if(!t||!x)return;
+  journal.unshift({date:'Today',title:t,text:x,mood:m.split(' ')[0],reads:0});
+  renderJournal();document.getElementById('jTitle').value='';document.getElementById('jText').value='';document.getElementById('jCount').textContent='0';document.getElementById('jForm').style.display='none';
+}
+const jEl=document.getElementById('jText');if(jEl)jEl.addEventListener('input',()=>document.getElementById('jCount').textContent=jEl.value.length);
+
+function drawChart(){
+  const canvas=document.getElementById('sanctumChart');if(!canvas)return;
+  const ctx=canvas.getContext('2d'),W=canvas.offsetWidth,H=240;
+  canvas.width=W;canvas.height=H;
+  const pts=[...battles].reverse().map(b=>b.bk);pts.unshift(10);
+  const pad={t:18,r:18,b:34,l:50},cW=W-pad.l-pad.r,cH=H-pad.t-pad.b;
+  const minV=Math.min(...pts)*0.9,maxV=Math.max(...pts)*1.12;
+  const xP=i=>pad.l+(i/(pts.length-1))*cW,yP=v=>pad.t+cH-((v-minV)/(maxV-minV))*cH;
+  ctx.clearRect(0,0,W,H);
+  for(let i=0;i<=4;i++){const y=pad.t+(i/4)*cH;ctx.strokeStyle='rgba(30,37,53,0.8)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();ctx.fillStyle='rgba(90,96,112,0.8)';ctx.font='10px Share Tech Mono,monospace';ctx.textAlign='right';ctx.fillText('€'+Math.round(maxV-(i/4)*(maxV-minV)),pad.l-4,y+4);}
+  const grad=ctx.createLinearGradient(0,pad.t,0,H-pad.b);grad.addColorStop(0,'rgba(201,168,76,0.18)');grad.addColorStop(1,'rgba(201,168,76,0)');
+  ctx.beginPath();ctx.moveTo(xP(0),yP(pts[0]));pts.forEach((_,i)=>{if(i>0)ctx.lineTo(xP(i),yP(pts[i]));});ctx.lineTo(xP(pts.length-1),H-pad.b);ctx.lineTo(xP(0),H-pad.b);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+  ctx.beginPath();ctx.moveTo(xP(0),yP(pts[0]));pts.forEach((_,i)=>{if(i>0)ctx.lineTo(xP(i),yP(pts[i]));});ctx.strokeStyle='#c9a84c';ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();
+  pts.forEach((v,i)=>{const x=xP(i),y=yP(v);ctx.beginPath();ctx.arc(x,y,i===pts.length-1?5:3,0,Math.PI*2);ctx.fillStyle=i===pts.length-1?'#c9a84c':'rgba(201,168,76,0.5)';ctx.fill();if(i===pts.length-1){ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.strokeStyle='rgba(201,168,76,0.25)';ctx.lineWidth=2;ctx.stroke();}});
+  const step=Math.ceil(pts.length/6),labels=['Start',...battles.map(b=>b.date).reverse()];
+  ctx.fillStyle='rgba(90,96,112,0.8)';ctx.font='10px Rajdhani,sans-serif';ctx.textAlign='center';
+  pts.forEach((_,i)=>{if(i%step===0||i===pts.length-1)ctx.fillText(labels[i]||'',xP(i),H-pad.b+16);});
+}
+
+let paused=false;
+function togglePause(){
+  paused=!paused;
+  const btn=document.getElementById('pauseBtn'),badge=document.getElementById('statusBadge'),lbl=document.getElementById('statusLbl'),dot=document.getElementById('statusDot'),banner=document.getElementById('battleBanner');
+  if(paused){btn.innerHTML='▶ Resume Battle';btn.style.borderColor='rgba(201,168,76,0.4)';btn.style.color='var(--gold)';badge.style.background='rgba(201,168,76,0.07)';badge.style.borderColor='rgba(201,168,76,0.22)';lbl.style.color='var(--gold)';lbl.textContent='PAUSED';dot.style.background='var(--gold)';dot.style.animation='none';banner.style.opacity='0.72';}
+  else{btn.innerHTML='⏸ Pause Battle';btn.style.borderColor='var(--border)';btn.style.color='var(--muted)';badge.style.background='rgba(0,184,148,0.07)';badge.style.borderColor='rgba(0,184,148,0.22)';lbl.style.color='var(--teal)';lbl.textContent='ACTIVE';dot.style.background='var(--teal)';dot.style.animation='blink 1.5s infinite';banner.style.opacity='1';}
+}
+
+document.getElementById('dayCount').textContent=Math.floor((new Date()-new Date('2026-03-15'))/86400000);
+
+function exportCSV(){const h=['Date','Stakes','Hands','Duration','Result','Bankroll','Note'];const rows=battles.map(b=>[b.date,b.stakes,b.hands,b.dur,(b.result>=0?'+':'')+b.result.toFixed(2),b.bk.toFixed(2),b.note||'']);const csv=[h,...rows].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}));a.download='THRINAKIE_conquests.csv';a.click();}
+function exportExcel(){if(typeof XLSX==='undefined'){const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=buildExcel;document.head.appendChild(s);}else buildExcel();}
+function buildExcel(){const wb=XLSX.utils.book_new();const ws1=XLSX.utils.aoa_to_sheet([['Date','Stakes','Hands','Duration','Result (€)','Bankroll (€)','Note'],...battles.map(b=>[b.date,b.stakes,b.hands,b.dur,b.result,b.bk,b.note||''])]);ws1['!cols']=[12,8,8,10,12,14,40].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws1,'⚔ Battle Log');const total=conquests.reduce((s,b)=>s+b.result,0),wins=conquests.filter(b=>b.result>0);const ws2=XLSX.utils.aoa_to_sheet([['THRINAKIE — Titan Codex'],[''],['Challenge','€10→€10,000'],['Platform','Winamax'],['Current Bankroll',`€${conquests[0].bk.toFixed(2)}`],['Total Profit',`€${total.toFixed(2)}`],['Multiplier',`×${(conquests[0].bk/10).toFixed(1)}`],['Conquests',conquests.length],['Win Rate',`${((wins.length/conquests.length)*100).toFixed(1)}%`]]);ws2['!cols']=[{wch:22},{wch:18}];XLSX.utils.book_append_sheet(wb,ws2,'📊 Summary');XLSX.writeFile(wb,'THRINAKIE_Titan.xlsx');}
+
+document.querySelectorAll('.filters').forEach(g=>{g.querySelectorAll('.fb').forEach(b=>{b.addEventListener('click',function(){g.querySelectorAll('.fb').forEach(x=>x.classList.remove('active'));this.classList.add('active');});});});
+
+document.addEventListener('DOMContentLoaded',()=>{renderConquests();renderJournal();const ld=document.getElementById('logDate');if(ld)ld.value=new Date().toISOString().split('T')[0];const td=document.getElementById('tDate');if(td)td.value=new Date().toISOString().split('T')[0];});
+window.addEventListener('resize',drawChart);
+</script>
+
+<!-- ══ SUPABASE CLIENT ══ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ── SUPABASE CONFIG ──
+const SUPABASE_URL = 'https://uifmumzxvwdjearcshiw.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVpZm11bXp4dndkamVhcmNzaGl3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MDMzMTcsImV4cCI6MjA5NTk3OTMxN30.aKu80wR0OiDMLgiV6-nXPoQU3tjTiICMw4bgdeceijc';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ── AUTH STATE ──
+let currentUser = null;
+let currentProfile = null;
+
+// Listen for auth changes - wait for DOM
+document.addEventListener('DOMContentLoaded', () => {
+  sb.auth.onAuthStateChange(async (event, session) => {
+  if (session) {
+    currentUser = session.user;
+    const { data } = await sb.from('profiles').select('*').eq('id', currentUser.id).single();
+    currentProfile = data;
+    updateNavForUser();
+    if (document.getElementById('page-forge').classList.contains('active')) {
+      loadSanctum();
+    }
+  } else {
+    currentUser = null;
+    currentProfile = null;
+    updateNavForGuest();
+  }
+  });
+}); // end DOMContentLoaded
+
+function updateNavForUser() {
+  const navEl = document.getElementById('navCta'); if(!navEl) return;
+  const name = currentProfile?.username || currentUser?.email?.split('@')[0] || 'Titan';
+  navEl.innerHTML = `
+    <span style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1px">⚡ ${name}</span>
+    <button class="btn btn-ghost" onclick="showPage('forge')">The Forge</button>
+    <button class="btn btn-ghost" onclick="signOut()" style="color:var(--crimson2)">Exit</button>
+  `;
+}
+
+function updateNavForGuest() {
+  const navEl = document.getElementById('navCta'); if(!navEl) return;
+  navEl.innerHTML = `
+    <button class="btn btn-ghost" onclick="openModal('login')">Enter</button>
+    <button class="btn btn-arena" onclick="openModal('signup')">⚡ Rise as a Titan</button>
+  `;
+}
+
+async function signOut() {
+  await sb.auth.signOut();
+  showPage('home');
+}
+
+// ── SIGNUP ──
+async function submitSignup(type) {
+  const email = document.getElementById('signupEmail').value.trim();
+  const password = document.getElementById('signupPassword').value;
+  const username = document.getElementById('signupUsername').value.trim();
+  const country = document.getElementById('signupCountry').value.trim();
+  const bio = document.getElementById('bioInput')?.value?.trim() || '';
+
+  if (!username) {
+    showAuthError('signup', '⚠ Please enter a Titan name.');
+    return;
+  }
+  if (!email) {
+    showAuthError('signup', '⚠ Please enter your email address.');
+    return;
+  }
+  if (!password) {
+    showAuthError('signup', '⚠ Please enter a password.');
+    return;
+  }
+  if (password.length < 6) {
+    showAuthError('signup', '⚠ Password must be at least 6 characters.');
+    return;
+  }
+  // Hide any previous error
+  const errEl = document.getElementById('signupError');
+  if (errEl) errEl.style.display = 'none';
+
+  const btn = document.getElementById('signupBtn');
+  btn.textContent = 'Forging your legend...';
+  btn.disabled = true;
+
+  console.log('Attempting signup for:', email, 'type:', type);
+
+  const { data, error } = await sb.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { username, account_type: type },
+      emailRedirectTo: window.location.href
+    }
+  });
+
+  console.log('Signup result:', data, error);
+
+  if (error) {
+    showAuthError('signup', error.message);
+    btn.textContent = '⚡ Rise as a Titan';
+    btn.disabled = false;
+    return;
+  }
+
+  // Handle case where email confirmation is required
+  if (data.user && !data.session) {
+    closeModal('signup');
+    showToast('⚡ Account created! Check your email to confirm, then log in.');
+    btn.textContent = '⚡ Rise as a Titan';
+    btn.disabled = false;
+    return;
+  }
+
+  // Update profile with extra info
+  if (data.user) {
+    console.log('Updating profile for user:', data.user.id);
+    const { error: profileError } = await sb.from('profiles').upsert({
+      id: data.user.id,
+      username,
+      country,
+      bio,
+      account_type: type
+    });
+    if (profileError) console.error('Profile update error:', profileError);
+
+    // If titan, create challenge if template selected
+    const tplKey = document.getElementById('selectedTpl')?.value;
+    if (type === 'titan' && tplKey) {
+      const startVal = parseFloat(document.getElementById('tS')?.value) || 10;
+      const goalVal = parseFloat(document.getElementById('tG')?.value) || 10000;
+      const startDate = document.getElementById('tDate')?.value || new Date().toISOString().split('T')[0];
+      await sb.from('challenges').insert({
+        user_id: data.user.id,
+        title: `€${startVal} → €${goalVal}`,
+        template: tplKey,
+        starting_bankroll: startVal,
+        target_bankroll: goalVal,
+        current_bankroll: startVal,
+        started_at: startDate,
+        status: 'active'
+      });
+    }
+  }
+
+  closeModal('signup');
+  showToast('⚡ Welcome to Titan of Poker! Check your email to confirm your account.');
+  btn.textContent = '⚡ Rise as a Titan';
+  btn.disabled = false;
+}
+
+// ── LOGIN ──
+async function submitLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  if (!email || !password) {
+    showAuthError('login', 'Please enter your email and password.');
+    return;
+  }
+
+  const btn = document.getElementById('loginBtn');
+  btn.textContent = 'Entering the forge...';
+  btn.disabled = true;
+
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+
+  console.log('Login result:', data, error);
+
+  if (error) {
+    if (error.message.includes('Email not confirmed')) {
+      showAuthError('login', 'Please confirm your email first, then try again.');
+    } else {
+      showAuthError('login', error.message);
+    }
+    btn.textContent = '⚡ Enter';
+    btn.disabled = false;
+    return;
+  }
+
+  closeModal('login');
+  showToast('⚡ Welcome back, Titan!');
+  setTimeout(() => showPage('forge'), 300);
+  btn.textContent = '⚡ Enter';
+  btn.disabled = false;
+}
+
+// ── LOAD SANCTUM ──
+async function loadSanctum() {
+  if (!currentUser) return;
+
+  // Load challenge
+  const { data: challenge } = await sb
+    .from('challenges')
+    .select('*')
+    .eq('user_id', currentUser.id)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .single();
+
+  if (challenge) {
+    // Update banner
+    const pct = ((challenge.current_bankroll / challenge.target_bankroll) * 100).toFixed(2);
+    const days = Math.floor((new Date() - new Date(challenge.started_at)) / 86400000);
+    document.getElementById('bb-title').textContent = `€${challenge.starting_bankroll} → €${challenge.target_bankroll}`;
+    document.getElementById('bb-pct').textContent = pct + '%';
+    document.getElementById('bb-cur').textContent = `€${challenge.current_bankroll.toFixed(2)} current`;
+    document.getElementById('bb-tgt').textContent = `€${challenge.target_bankroll} goal`;
+    document.getElementById('bb-fill').style.width = pct + '%';
+    document.getElementById('dayCount').textContent = days;
+    document.getElementById('currentChallId').value = challenge.id;
+  }
+
+  // Load conquests
+  const { data: conquests } = await sb
+    .from('conquests')
+    .select('*')
+    .eq('user_id', currentUser.id)
+    .order('played_at', { ascending: false })
+    .limit(20);
+
+  if (conquests) {
+    renderLiveConquests(conquests);
+    drawLiveChart(conquests, challenge?.starting_bankroll || 10);
+  }
+
+  // Load codex
+  const { data: codex } = await sb
+    .from('codex_entries')
+    .select('*')
+    .eq('user_id', currentUser.id)
+    .order('created_at', { ascending: false });
+
+  if (codex) renderLiveJournal(codex);
+
+  // Update KPIs
+  if (conquests && challenge) {
+    const total = conquests.reduce((s, c) => s + c.result, 0);
+    const wins = conquests.filter(c => c.result > 0);
+    const best = Math.max(...conquests.map(c => c.result));
+    const worst = Math.min(...conquests.map(c => c.result));
+    document.getElementById('kpi-profit').textContent = (total >= 0 ? '+' : '') + '€' + total.toFixed(2);
+    document.getElementById('kpi-battles').textContent = conquests.length;
+    document.getElementById('kpi-best').textContent = '+€' + best.toFixed(2);
+    document.getElementById('kpi-worst').textContent = '−€' + Math.abs(worst).toFixed(2);
+    const multi = (challenge.current_bankroll / challenge.starting_bankroll).toFixed(1);
+    document.getElementById('kpi-multi').textContent = '×' + multi;
+  }
+}
+
+// ── LOG CONQUEST ──
+async function logConquest() {
+  if (!currentUser) { openModal('login'); return; }
+
+  const chalId = document.getElementById('currentChallId')?.value;
+  const result = parseFloat(document.getElementById('logResult').value);
+  const date = document.getElementById('logDate').value;
+  const stakes = document.querySelector('#sanctumStakesSelect')?.value || 'PLO2';
+  const duration = document.getElementById('logDuration')?.value || '';
+  const notes = document.getElementById('logNotes')?.value || '';
+
+  if (!result || !date) { showToast('⚠ Please enter a date and result.'); return; }
+
+  const btn = document.getElementById('logBtn');
+  btn.textContent = 'Recording...'; btn.disabled = true;
+
+  // Get current bankroll
+  const { data: challenge } = await sb.from('challenges').select('current_bankroll').eq('id', chalId).single();
+  const newBankroll = (challenge?.current_bankroll || 0) + result;
+
+  // Insert conquest
+  const { error: conquestError } = await sb.from('conquests').insert({
+    challenge_id: chalId,
+    user_id: currentUser.id,
+    played_at: date,
+    stakes,
+    result,
+    bankroll_after: newBankroll,
+    duration,
+    notes
+  });
+
+  if (conquestError) { showToast('⚠ Error: ' + conquestError.message); btn.textContent = 'Record Conquest'; btn.disabled = false; return; }
+
+  // Update challenge bankroll
+  await sb.from('challenges').update({ current_bankroll: newBankroll }).eq('id', chalId);
+
+  showToast('⚔ Conquest recorded! Bankroll updated.');
+  document.getElementById('logResult').value = '';
+  btn.textContent = 'Record Conquest'; btn.disabled = false;
+  loadSanctum();
+}
+
+// ── PUBLISH CODEX ENTRY ──
+async function publishCodex() {
+  if (!currentUser) { openModal('login'); return; }
+  const title = document.getElementById('jTitle').value.trim();
+  const content = document.getElementById('jText').value.trim();
+  const mood = document.getElementById('jMood').value.split(' ')[0];
+  const chalId = document.getElementById('currentChallId')?.value;
+
+  if (!title || !content) { showToast('⚠ Please add a title and content.'); return; }
+
+  const { error } = await sb.from('codex_entries').insert({
+    user_id: currentUser.id,
+    challenge_id: chalId || null,
+    title, content, mood
+  });
+
+  if (error) { showToast('⚠ Error: ' + error.message); return; }
+
+  showToast('📜 Entry published to your Titan Codex!');
+  document.getElementById('jTitle').value = '';
+  document.getElementById('jText').value = '';
+  document.getElementById('jCount').textContent = '0';
+  document.getElementById('jForm').style.display = 'none';
+  loadSanctum();
+}
+
+// ── RENDER LIVE DATA ──
+function renderLiveConquests(conquests) {
+  const c = document.getElementById('battlesList'); if (!c) return;
+  if (!conquests.length) { c.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted)">No conquests yet. Log your first battle! ⚔</div>'; return; }
+  c.innerHTML = conquests.map(q => `
+    <div>
+      <div class="brow">
+        <span style="font-family:'Share Tech Mono',monospace;color:var(--muted)">${new Date(q.played_at).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span>
+        <span style="font-weight:700">${q.stakes || '—'}</span>
+        <span style="color:var(--muted)">${q.hands_played || '—'}</span>
+        <span style="color:var(--muted)">${q.duration || '—'}</span>
+        <span style="font-family:'Share Tech Mono',monospace;font-weight:700;color:${q.result >= 0 ? 'var(--teal)' : 'var(--crimson2)'}">${q.result >= 0 ? '+' : ''}€${Math.abs(q.result).toFixed(2)}</span>
+        <span style="font-family:'Share Tech Mono',monospace;color:var(--text)">€${q.bankroll_after.toFixed(2)}</span>
+      </div>
+      ${q.notes ? `<div class="bnote">📜 ${q.notes}</div>` : ''}
+    </div>`).join('');
+}
+
+function renderLiveJournal(entries) {
+  const c = document.getElementById('journalContainer'); if (!c) return;
+  if (!entries.length) { c.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted)">No entries yet. Chronicle your legend. 📜</div>'; return; }
+  c.innerHTML = entries.map((e, i) => `
+    <div class="j-entry" style="${i === 0 ? 'background:rgba(201,168,76,0.02)' : ''}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px;flex-wrap:wrap;gap:7px">
+        <div style="font-weight:700;font-size:13px;color:var(--text)">${e.title}</div>
+        <div style="font-size:11px;color:var(--muted)">${new Date(e.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:7px">${e.content}</div>
+      <div style="font-size:11px;color:var(--muted)">${e.mood} · ${e.reads} reads</div>
+    </div>`).join('');
+}
+
+function drawLiveChart(conquests, startBk) {
+  const canvas = document.getElementById('sanctumChart'); if (!canvas) return;
+  const pts = [...conquests].reverse().map(q => q.bankroll_after);
+  pts.unshift(startBk);
+  const ctx = canvas.getContext('2d'), W = canvas.offsetWidth, H = 240;
+  canvas.width = W; canvas.height = H;
+  const pad = {t:18,r:18,b:34,l:50}, cW = W-pad.l-pad.r, cH = H-pad.t-pad.b;
+  const minV = Math.min(...pts)*0.9, maxV = Math.max(...pts)*1.12;
+  const xP = i => pad.l+(i/(pts.length-1))*cW, yP = v => pad.t+cH-((v-minV)/(maxV-minV))*cH;
+  ctx.clearRect(0,0,W,H);
+  for(let i=0;i<=4;i++){const y=pad.t+(i/4)*cH;ctx.strokeStyle='rgba(30,37,53,0.8)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();ctx.fillStyle='rgba(90,96,112,0.8)';ctx.font='10px Share Tech Mono,monospace';ctx.textAlign='right';ctx.fillText('€'+Math.round(maxV-(i/4)*(maxV-minV)),pad.l-4,y+4);}
+  const grad=ctx.createLinearGradient(0,pad.t,0,H-pad.b);grad.addColorStop(0,'rgba(201,168,76,0.18)');grad.addColorStop(1,'rgba(201,168,76,0)');
+  ctx.beginPath();ctx.moveTo(xP(0),yP(pts[0]));pts.forEach((_,i)=>{if(i>0)ctx.lineTo(xP(i),yP(pts[i]));}); ctx.lineTo(xP(pts.length-1),H-pad.b);ctx.lineTo(xP(0),H-pad.b);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+  ctx.beginPath();ctx.moveTo(xP(0),yP(pts[0]));pts.forEach((_,i)=>{if(i>0)ctx.lineTo(xP(i),yP(pts[i]));}); ctx.strokeStyle='#c9a84c';ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();
+  pts.forEach((v,i)=>{const x=xP(i),y=yP(v);ctx.beginPath();ctx.arc(x,y,i===pts.length-1?5:3,0,Math.PI*2);ctx.fillStyle=i===pts.length-1?'#c9a84c':'rgba(201,168,76,0.5)';ctx.fill();});
+}
+
+// ── LOAD PUBLIC PROFILE FROM DB ──
+async function loadPublicProfile(username) {
+  const { data: profile } = await sb.from('profiles').select('*').eq('username', username).single();
+  if (!profile) { showToast('⚠ Titan not found.'); return; }
+
+  const { data: challenge } = await sb.from('challenges').select('*').eq('user_id', profile.id).order('created_at', {ascending:false}).limit(1).single();
+  const { data: conquests } = await sb.from('conquests').select('*').eq('user_id', profile.id).order('played_at', {ascending:false}).limit(5);
+  const { data: codex } = await sb.from('codex_entries').select('*').eq('user_id', profile.id).order('created_at', {ascending:false}).limit(3);
+  const { count: followers } = await sb.from('followers').select('*', {count:'exact',head:true}).eq('following_id', profile.id);
+
+  // Populate profile page
+  document.getElementById('pubAv').textContent = profile.avatar_emoji || '🎴';
+  document.getElementById('pubName').textContent = profile.username;
+  document.getElementById('pubBio').innerHTML = profile.bio || 'This Titan has not yet written their legend.';
+  document.getElementById('pubFollowers').textContent = followers || 0;
+
+  if (challenge) {
+    const pct = ((challenge.current_bankroll / challenge.target_bankroll) * 100).toFixed(2);
+    const days = Math.floor((new Date() - new Date(challenge.started_at)) / 86400000);
+    document.getElementById('pubChalTitle').textContent = `⚔ €${challenge.starting_bankroll} → €${challenge.target_bankroll}`;
+    document.getElementById('pubBar').style.width = pct + '%';
+    document.getElementById('pubCur').textContent = `€${challenge.current_bankroll.toFixed(2)}`;
+    document.getElementById('pubTgt').textContent = `€${challenge.target_bankroll} goal`;
+    document.getElementById('pubDayCount').textContent = days;
+    document.getElementById('pubDays').textContent = days;
+  }
+  showPage('profile');
+}
+
+// ── LOAD RANKINGS ──
+async function loadRankings() {
+  const { data } = await sb.from('titan_rankings').select('*').limit(20);
+  if (!data) return;
+  const tbody = document.getElementById('rankingsBody');
+  if (!tbody) return;
+  const romanNums = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'];
+  const rankClasses = ['gold-r','silver-r','bronze-r','','','','','','',''];
+  tbody.innerHTML = data.map((r, i) => `
+    <tr onclick="loadPublicProfile('${r.username}')" style="cursor:pointer">
+      <td class="p-rank ${rankClasses[i] || ''}">${romanNums[i]}</td>
+      <td><div style="display:flex;align-items:center;gap:10px"><span>${r.avatar_emoji||'🎴'}</span><span style="font-family:'Cinzel',serif">${r.username}</span></div></td>
+      <td><span style="font-family:'Share Tech Mono',monospace;color:var(--gold)">€${r.starting_bankroll}→€${r.target_bankroll}</span></td>
+      <td>${r.progress_pct}%</td>
+      <td><span class="p-badge" style="color:var(--gold);border-color:rgba(201,168,76,0.3)">${r.rank_title}</span></td>
+      <td style="font-family:'Cinzel',serif;color:var(--gold)">×${r.multiplier}</td>
+      <td>${r.total_conquests}</td>
+    </tr>`).join('');
+}
+
+// ── LOAD LIVE BATTLES FEED ──
+async function loadBattlesFeed() {
+  const { data } = await sb.from('titan_rankings').select('*').limit(12);
+  if (!data) return;
+  const grid = document.getElementById('liveBattlesGrid');
+  if (!grid) return;
+  grid.innerHTML = data.map(r => `
+    <div class="gc" onclick="loadPublicProfile('${r.username}')">
+      <div class="ct">
+        <div class="gav">${r.avatar_emoji||'🎴'}</div>
+        <div><div class="gn">${r.username}</div><div class="gl">${r.country||'—'} · ${r.platform||'—'}</div></div>
+        <div class="grb r-titan">${r.rank_title}</div>
+      </div>
+      <div class="cb">
+        <div class="bt">€${r.starting_bankroll} → €${r.target_bankroll}</div>
+        <div class="bf">${r.template||'Cash'} · ${r.platform||'—'}</div>
+        <div>
+          <div class="prog-lbl"><span class="cur">€${r.current_bankroll}</span><span class="tgt">/ €${r.target_bankroll}</span></div>
+          <div class="ptrack"><div class="pfill" style="width:${r.progress_pct}%"></div></div>
+        </div>
+        <div class="cmeta"><span>⚔ ${r.total_conquests} conquests</span><span class="roi">+${r.roi_pct}%</span></div>
+      </div>
+    </div>`).join('');
+}
+
+// ── TOAST NOTIFICATION ──
+function showToast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid rgba(201,168,76,0.4);color:var(--text);padding:12px 24px;border-radius:4px;font-size:14px;font-weight:600;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,0.5);transition:opacity 0.3s;letter-spacing:1px';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg; t.style.opacity = '1';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.style.opacity = '0', 3500);
+}
+
+// ── AUTH ERROR ──
+function showAuthError(form, msg) {
+  const el = document.getElementById(form + 'Error');
+  if (el) {
+    el.textContent = msg;
+    el.style.display = 'block';
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  showToast('⚠ ' + msg);
+}
+
+// ── FOLLOW / UNFOLLOW ──
+async function toggleFollowDB(targetUsername) {
+  if (!currentUser) { openModal('login'); return; }
+  const { data: target } = await sb.from('profiles').select('id').eq('username', targetUsername).single();
+  if (!target) return;
+  const { data: existing } = await sb.from('followers').select('id').eq('follower_id', currentUser.id).eq('following_id', target.id).single();
+  if (existing) {
+    await sb.from('followers').delete().eq('id', existing.id);
+    showToast('Unfollowed.');
+  } else {
+    await sb.from('followers').insert({ follower_id: currentUser.id, following_id: target.id });
+    showToast('⚡ You are now following ' + targetUsername + '!');
+  }
+}
+
+// Check if running locally
+if (window.location.protocol === 'file:') {
+  console.warn('⚠ Running from local file. Auth redirects may not work. Use a local server or deploy to Vercel.');
+}
+console.log('⚡ Titan of Poker — Connected to Supabase');
+</script>
+
+</body>
+</html>
