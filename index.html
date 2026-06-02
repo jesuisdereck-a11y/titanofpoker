@@ -650,9 +650,10 @@ if (window.location.protocol === 'file:') {
 <div class="mo" id="modal-login" onclick="closeModal('login')">
   <div class="md" onclick="event.stopPropagation()">
     <div class="mh"><div class="mt">RISE AS A TITAN</div><button class="mc2" onclick="closeModal('login')">✕</button></div>
-    <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="your@email.com"></div>
-    <div class="fg"><label class="fl">Password</label><input class="fi" type="password" placeholder="••••••••"></div>
-    <button class="btn btn-arena" style="width:100%;padding:12px;font-size:12px">⚡ Rise</button>
+    <div id="loginError" style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);border-radius:3px;padding:8px 12px;font-size:12px;color:var(--crimson2);margin-bottom:12px"></div>
+    <div class="fg"><label class="fl">Email</label><input class="fi" type="email" id="loginEmail" placeholder="your@email.com"></div>
+    <div class="fg"><label class="fl">Password</label><input class="fi" type="password" id="loginPassword" placeholder="••••••••" onkeydown="if(event.key==='Enter')submitLogin()"></div>
+    <button class="btn btn-arena" id="loginBtn" style="width:100%;padding:12px;font-size:12px" onclick="submitLogin()">⚡ Rise</button>
     <div style="text-align:center;margin-top:13px;font-size:13px;color:var(--muted)">No account? <a href="#" style="color:var(--gold)" onclick="closeModal('login');openModal('signup')">Rise as a Titan →</a></div>
   </div>
 </div>
@@ -764,10 +765,10 @@ const players={
 let origin='home';
 function showPage(n){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  const map={home:'page-home',conquests:'page-conquests',pantheon:'page-hall',sanctum:'page-forge',profile:'page-profile'};
+  const map={home:'page-home',conquests:'page-conquests',battles:'page-conquests',hall:'page-hall',pantheon:'page-hall',forge:'page-forge',sanctum:'page-forge',profile:'page-profile'};
   document.getElementById(map[n]||'page-home').classList.add('active');
   window.scrollTo(0,0);
-  if(n==='sanctum')setTimeout(drawChart,60);
+  if(n==='sanctum'||n==='forge'){setTimeout(()=>{drawChart();if(currentUser)loadSanctum();},100);} if(n==='hall'||n==='pantheon')loadRankings(); if(n==='home'||n==='conquests'||n==='battles')loadBattlesFeed();
 }
 function openModal(n){
   if(n==='signup'){document.getElementById('step1').style.display='block';document.getElementById('gladForm').style.display='none';document.getElementById('specForm').style.display='none';document.getElementById('signupTitle').textContent='JOIN MOUNT OLYMPUS';}
@@ -906,7 +907,7 @@ function updateNavForUser() {
   const name = currentProfile?.username || currentUser?.email?.split('@')[0] || 'Titan';
   navEl.innerHTML = `
     <span style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1px">⚡ ${name}</span>
-    <button class="btn btn-ghost" onclick="showPage('forge')">The Forge</button>
+    <button class="btn btn-ghost" onclick="goToForge()">The Forge</button>
     <button class="btn btn-ghost" onclick="signOut()" style="color:var(--crimson2)">Exit</button>
   `;
 }
@@ -917,6 +918,14 @@ function updateNavForGuest() {
     <button class="btn btn-ghost" onclick="openModal('login')">Enter</button>
     <button class="btn btn-arena" onclick="openModal('signup')">⚡ Rise as a Titan</button>
   `;
+}
+
+function goToForge() {
+  showPage('forge');
+  setTimeout(() => {
+    drawChart();
+    if(currentUser) loadSanctum();
+  }, 150);
 }
 
 async function signOut() {
